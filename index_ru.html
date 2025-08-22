@@ -8,6 +8,7 @@
     <title>Резюме Шингелевич QA</title>
     <link href="style.css" rel="stylesheet">
     <script crossorigin="anonymous" src="https://kit.fontawesome.com/84affb6238.js"></script>
+    <script src="js.js"></script>
 </head>
 <body>
 <header>
@@ -345,9 +346,13 @@
     <div class="footer-row">
         <div class="downloads">
             <h4><i class="fas fa-file-download"></i> Загрузки</h4>
-            <a download="QA Игорь Шингелевич"
-               href="resources/QA_Shingelevich_Igor_ru.pdf">
-                PDF ru</a>
+            <button onclick="generatePDF()" class="pdf-download-btn">
+                <i class="fas fa-file-pdf"></i> Тест PDF
+            </button>
+            <br>
+            <button onclick="generateFullPDF()" class="pdf-download-btn" style="margin-top: 10px;">
+                <i class="fas fa-file-pdf"></i> Полный PDF
+            </button>
             <br>
         </div>
     </div>

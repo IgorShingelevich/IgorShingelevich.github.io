@@ -1,71 +1,84 @@
-# Igor Shingelevich - QA Automation Engineer
+# Igor Shingelevich - QA Automation Engineer Portfolio
 
-## 👨‍💻 About Me
+Персональный сайт-портфолио Игоря Шингелевича, инженера по автоматизации тестирования.
 
-QA Automation Engineer with 3+ years of experience in IT industry, specializing in WEB UI and API testing automation. Currently working at Performance Lab on Sberbank project, developing cross-framework solutions on Java 17.
+## Особенности
 
-## 🛠️ Tech Stack
+### 🌐 Мультиязычность
+- Поддержка русского и английского языков
+- Автоматическое переключение между языками
+- Адаптивный контент в зависимости от выбранного языка
 
-### Core Technologies
-- **Java 17** - OOP, Collections, Stream API, Advanced Features
-- **JUnit 5** - Parameterized tests, JUnit Pioneer, Test structure
-- **Selenium** - UI testing, POM, DOM structure
-- **RestAssured/WebClient 5** - API testing, OpenAPI Generator
-- **Maven** - Dependency management, profiles
-- **Allure** - Test reporting, annotations
-- **AssertJ** - Fluent assertions, Soft Assertions
+### 📄 Динамическая генерация PDF
+- **Новая функция**: Автоматическая генерация PDF на основе текущей страницы
+- PDF создается динамически из сверстанного HTML контента
+- Поддержка изображений и всех стилей
+- Адаптивное именование файлов в зависимости от языка
+- Индикатор загрузки во время генерации
 
-### Infrastructure
-- **Git** - Version control
-- **Jenkins** - CI/CD automation
-- **Docker** - Containerization
-- **Browserstack** - Cross-browser testing
+### 🎨 Современный дизайн
+- Адаптивная верстка для всех устройств
+- Современные CSS градиенты и анимации
+- Красивые кнопки с эффектами hover
+- Профессиональная типографика
 
-## 🏢 Work Experience
+## Технические детали
 
-### Performance Lab (November 2022 - Present)
-**QA Automation Engineer - Sberbank Project**
+### PDF Генерация
+- Используется библиотека `html2pdf.js`
+- Автоматическая загрузка библиотеки при открытии страницы
+- Оптимизированные настройки для качественного PDF
+- Поддержка изображений с CORS
+- Адаптивные стили для печати
 
-- **Cross-framework development** on Java 17 for black box testing automation
-- **API layer responsibility** for system facade cataloging and maintenance
-- **REST API client classes** creation using OpenAPI Generator
-- **Framework architecture** with polymorphism and dependency injection
-- **Parameterized tests** using @EnumSource and @MethodSource
-- **Complex test structure** with BeforeEach and "dead horse" principle
-- **Daily test runs** (critical and smoke) with flaky test analysis
-- **Team collaboration** and training for manual testers
+### Структура файлов
+```
+├── index.html          # Английская версия
+├── index_ru.html       # Русская версия
+├── style.css           # Стили
+├── js.js              # JavaScript функциональность
+├── resources/         # Ресурсы (изображения, старый PDF)
+└── README.md          # Документация
+```
 
-### Gasworkers (2021 - 2022)
-**Functional Tester**
+## Использование
 
-- JUnit extensions for dynamic user creation
-- RestAssured API testing with state transition approach
-- Selenide POM structure for different user roles
-- Allure reports integration
-- Jenkins CI/CD setup
+### Генерация PDF
+1. Откройте страницу на нужном языке
+2. Нажмите кнопку "Загрузить PDF" (русская версия) или "Generate PDF" (английская версия)
+3. Дождитесь завершения генерации
+4. PDF файл автоматически скачается с соответствующим именем
 
-## 🎯 Key Achievements
+### Особенности PDF
+- Формат A4, портретная ориентация
+- Оптимизированные отступы и поля
+- Сохранение всех изображений и иконок
+- Профессиональное форматирование для печати
+- Автоматическое удаление элементов навигации
 
-- Developed comprehensive test framework architecture
-- Implemented dependency injection for better code organization
-- Created automated REST API client generation system
-- Improved team collaboration between manual and automated testers
-- Reduced test run analysis time through optimization
-- Maintained high test stability with flaky test monitoring
+## Технологии
 
-## 📞 Contact
+- **HTML5** - семантическая разметка
+- **CSS3** - современные стили и анимации
+- **JavaScript ES6+** - интерактивность и PDF генерация
+- **html2pdf.js** - библиотека для генерации PDF
+- **Font Awesome** - иконки
+- **Google Fonts** - типографика
 
-- **Location**: Moscow, Russia
-- **Phone**: +7 985 546 92 39
-- **Email**: shingelevich@gmail.com
-- **Telegram**: [@IgorShingelevich](https://t.me/IgorShingelevich)
-- **GitHub**: [IgorShingelevich](https://github.com/IgorShingelevich)
-- **HH.ru**: [Resume](https://hh.ru/resume/d0bca4a4ff0b5e27fd0039ed1f6e5837437353)
+## Совместимость
 
-## 🌐 Website
+- ✅ Все современные браузеры
+- ✅ Мобильные устройства
+- ✅ Планшеты
+- ✅ Desktop компьютеры
 
-Visit my portfolio website: [igorshingelevich.github.io](https://igorshingelevich.github.io)
+## Разработка
 
----
+Для локальной разработки:
+1. Клонируйте репозиторий
+2. Откройте `index.html` или `index_ru.html` в браузере
+3. Для тестирования PDF генерации используйте локальный сервер (из-за CORS политик)
 
-*This repository contains my personal portfolio website showcasing my professional experience and technical skills.*
+## Лицензия
+
+Личный проект - все права защищены.
