@@ -19,7 +19,7 @@ function generatePDF() {
     // Создаем тестовый контент с реальной информацией
     const currentLang = document.documentElement.lang;
     const testContent = `
-        <div style="padding: 20px; font-family: Arial, sans-serif; color: black;">
+        <div style="padding: 20px; font-family: Arial, sans-serif; color: black; background: white;">
             <h1 style="color: #333; text-align: center; margin-bottom: 10px;">${getDocumentTitle()}</h1>
             <h2 style="color: #666; text-align: center; margin-bottom: 20px;">${getDocumentSubtitle()}</h2>
             <hr style="margin: 20px 0; border: 1px solid #ddd;">
@@ -64,21 +64,27 @@ function generatePDF() {
         </div>
     `;
     
-    // Создаем временный контейнер для PDF
+    // Создаем видимый контейнер для PDF
     const pdfContainer = document.createElement('div');
-    pdfContainer.style.position = 'absolute';
-    pdfContainer.style.left = '-9999px';
+    pdfContainer.id = 'pdf-container';
+    pdfContainer.style.position = 'fixed';
     pdfContainer.style.top = '0';
+    pdfContainer.style.left = '0';
     pdfContainer.style.width = '210mm';
+    pdfContainer.style.height = 'auto';
     pdfContainer.style.backgroundColor = 'white';
     pdfContainer.style.padding = '20mm';
     pdfContainer.style.fontSize = '12pt';
     pdfContainer.style.lineHeight = '1.4';
+    pdfContainer.style.zIndex = '9998';
+    pdfContainer.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+    pdfContainer.style.border = '1px solid #ccc';
     pdfContainer.innerHTML = testContent;
     
     document.body.appendChild(pdfContainer);
     
     console.log('Тестовый контейнер создан:', pdfContainer);
+    console.log('Содержимое контейнера:', pdfContainer.innerHTML);
     
     // Генерируем PDF с простым контентом
     html2pdf()
@@ -116,6 +122,7 @@ function generatePDF() {
         })
         .catch(error => {
             console.error('Ошибка при генерации тестового PDF:', error);
+            document.body.removeChild(pdfContainer);
             hideLoadingIndicator();
             const currentLang = document.documentElement.lang;
             const errorMessage = currentLang === 'ru' 
@@ -158,17 +165,22 @@ function generateFullPDF() {
     
     console.log('Контент найден:', mainContent);
     
-    // Создаем временный контейнер для PDF
+    // Создаем видимый контейнер для PDF
     const pdfContainer = document.createElement('div');
-    pdfContainer.style.position = 'absolute';
-    pdfContainer.style.left = '-9999px';
+    pdfContainer.id = 'pdf-container';
+    pdfContainer.style.position = 'fixed';
     pdfContainer.style.top = '0';
+    pdfContainer.style.left = '0';
     pdfContainer.style.width = '210mm';
+    pdfContainer.style.height = 'auto';
     pdfContainer.style.backgroundColor = 'white';
     pdfContainer.style.padding = '20mm';
     pdfContainer.style.fontSize = '12pt';
     pdfContainer.style.lineHeight = '1.4';
     pdfContainer.style.fontFamily = 'Arial, sans-serif';
+    pdfContainer.style.zIndex = '9998';
+    pdfContainer.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+    pdfContainer.style.border = '1px solid #ccc';
     
     // Создаем заголовок документа
     const header = document.createElement('div');
@@ -208,6 +220,7 @@ function generateFullPDF() {
     
     console.log('PDF контейнер создан:', pdfContainer);
     console.log('Содержимое контейнера:', pdfContainer.innerHTML);
+    console.log('Размеры контейнера:', pdfContainer.offsetWidth, 'x', pdfContainer.offsetHeight);
     
     // Добавляем небольшую задержку для стабилизации DOM
     setTimeout(() => {
@@ -216,6 +229,7 @@ function generateFullPDF() {
         // Проверяем, что контейнер все еще существует и содержит контент
         if (!pdfContainer || !pdfContainer.innerHTML.trim()) {
             console.error('Контейнер пустой или не существует!');
+            document.body.removeChild(pdfContainer);
             hideLoadingIndicator();
             const currentLang = document.documentElement.lang;
             const errorMessage = currentLang === 'ru' 
@@ -271,7 +285,7 @@ function generateFullPDF() {
                     : 'Error generating PDF: ' + error.message;
                 alert(errorMessage);
             });
-    }, 2000); // Задержка 2 секунды
+    }, 1000); // Задержка 1 секунда
 }
 
 // Применяем стили для PDF
@@ -289,6 +303,7 @@ function applyPDFStyles(element) {
     
     // Временно заменяем изображения на текст для избежания CORS проблем
     const imagesToReplace = element.querySelectorAll('img');
+    console.log('Заменяем изображений:', imagesToReplace.length);
     imagesToReplace.forEach(img => {
         const imgText = document.createElement('span');
         imgText.textContent = `[${img.alt || 'Image'}]`;
