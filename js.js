@@ -176,6 +176,7 @@ function generateFullPDF() {
     
     // Генерируем PDF с улучшенной обработкой разрывов страниц и изображений
     setTimeout(() => {
+        // Сначала пытаемся создать canvas с настоящими изображениями
         html2canvas(container, {
             scale: 2,
             useCORS: true,
@@ -185,18 +186,22 @@ function generateFullPDF() {
             foreignObjectRendering: false,
             imageTimeout: 15000
         }).then(canvas => {
-            // Пытаемся экспортировать canvas с обработкой CORS ошибок
+            // Пытаемся экспортировать canvas с настоящими изображениями
             let imgData;
+            let canvasToUse = canvas;
+            
             try {
                 imgData = canvas.toDataURL('image/png');
-                console.log('✅ Canvas экспортирован успешно с изображениями');
+                console.log('✅ Canvas экспортирован успешно с настоящими изображениями');
+                
+                // Если успешно экспортировали с настоящими изображениями, продолжаем
+                return Promise.resolve({ canvas: canvasToUse, imgData: imgData, usingFallback: false });
+                
             } catch (corsError) {
                 console.warn('⚠️ CORS ошибка при экспорте canvas с изображениями:', corsError.message);
-                
-                // Fallback: пересоздаем PDF без изображений но с правильной структурой
                 console.log('🔄 Пересоздаем PDF без изображений для избежания CORS...');
                 
-                // Создаем новый контейнер без изображений
+                // Только если экспорт не удался, создаем fallback
                 const fallbackContainer = container.cloneNode(true);
                 
                 // Заменяем все изображения на текстовые плейсхолдеры
@@ -280,19 +285,22 @@ function generateFullPDF() {
                     logging: true,
                     foreignObjectRendering: false
                 }).then(fallbackCanvas => {
-                    imgData = fallbackCanvas.toDataURL('image/png');
+                    const fallbackImgData = fallbackCanvas.toDataURL('image/png');
                     console.log('✅ Fallback canvas создан успешно');
                     
                     // Обновляем ссылку на контейнер для последующей очистки
                     container = fallbackContainer;
-                    return fallbackCanvas;
+                    return { canvas: fallbackCanvas, imgData: fallbackImgData, usingFallback: true };
                 });
             }
+        }).then(result => {
+            const { canvas, imgData, usingFallback } = result;
             
-            return canvas;
-        }).then(finalCanvas => {
-            // Используем imgData, который уже был получен в предыдущем блоке
-            const canvas = finalCanvas;
+            if (usingFallback) {
+                console.log('📄 Создаем PDF с fallback изображениями');
+            } else {
+                console.log('📄 Создаем PDF с настоящими изображениями');
+            }
             
             // Проверяем, как доступен jsPDF - исправленная логика
             let pdf;
@@ -416,6 +424,26 @@ function analyzeContentBreakPoints(container, canvas, totalHeight) {
         'h1, h2, h3, h4, .section-title, .company, .education-item, .responsibilities, hr, .profile-img-wrapper'
     );
     
+    // Идентифицируем секции с иконками навыков
+    const iconSections = {
+        uiTools: null,
+        apiTools: null, 
+        functionalTools: null
+    };
+    
+    // Находим параграфы, которые предшествуют иконкам
+    const paragraphs = container.querySelectorAll('p');
+    paragraphs.forEach(p => {
+        const text = p.textContent.toLowerCase();
+        if (text.includes('ui testing automation tools')) {
+            iconSections.uiTools = p;
+        } else if (text.includes('rest api testing automation tools')) {
+            iconSections.apiTools = p;
+        } else if (text.includes('functional testing tools')) {
+            iconSections.functionalTools = p;
+        }
+    });
+    
     importantElements.forEach(element => {
         const rect = element.getBoundingClientRect();
         const containerRect = container.getBoundingClientRect();
@@ -461,6 +489,48 @@ function analyzeContentBreakPoints(container, canvas, totalHeight) {
         });
     });
     
+    // Добавляем специальные точки разрыва ПЕРЕД секциями с иконками
+    Object.values(iconSections).forEach(sectionStart => {
+        if (sectionStart) {
+            const rect = sectionStart.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const relativeTop = rect.top - containerRect.top;
+            const positionInMM = (relativeTop / containerRect.height) * totalHeight;
+            
+            breakPoints.push({
+                element: sectionStart,
+                position: positionInMM - 10, // Немного перед началом секции для лучшего разделения
+                reason: 'перед секцией с иконками',
+                priority: 4, // Высокий приоритет для группировки иконок
+                tagName: 'ICON_SECTION_START',
+                className: 'icon-section-break'
+            });
+        }
+    });
+    
+    // Добавляем зоны "НЕ разрывать" для секций с иконками
+    Object.values(iconSections).forEach(sectionStart => {
+        if (sectionStart) {
+            const rect = sectionStart.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const relativeTop = rect.top - containerRect.top;
+            const positionInMM = (relativeTop / containerRect.height) * totalHeight;
+            
+            // Создаем "запретную зону" для разрыва после заголовка секции иконок
+            // Примерно 50мм после заголовка (чтобы покрыть всю секцию с иконками)
+            for (let offset = 5; offset <= 45; offset += 10) {
+                breakPoints.push({
+                    element: sectionStart,
+                    position: positionInMM + offset,
+                    reason: 'внутри секции с иконками - НЕ разрывать',
+                    priority: -1, // Отрицательный приоритет = запрет на разрыв
+                    tagName: 'NO_BREAK_ZONE',
+                    className: 'no-break-zone'
+                });
+            }
+        }
+    });
+    
     // Добавляем дополнительные точки между большими блоками списков
     const listItems = container.querySelectorAll('.responsibilities li');
     listItems.forEach((li, index) => {
@@ -493,13 +563,48 @@ function findOptimalBreakPoint(breakPoints, idealPosition, currentPosition, maxP
     const minPosition = currentPosition + maxPageHeight * 0.7; // Минимум 70% страницы
     const maxPosition = currentPosition + maxPageHeight * 1.1; // Максимум 110% страницы
     
-    // Фильтруем точки разрыва в допустимом диапазоне
+    // Фильтруем точки разрыва в допустимом диапазоне, исключая запретные зоны
     const viableBreakPoints = breakPoints.filter(bp => 
-        bp.position >= minPosition && bp.position <= maxPosition
+        bp.position >= minPosition && 
+        bp.position <= maxPosition &&
+        bp.priority > 0 // Исключаем запретные зоны (отрицательный приоритет)
     );
     
     if (viableBreakPoints.length === 0) {
-        // Если нет подходящих точек, используем безопасную зону
+        // Если нет подходящих точек, проверяем запретные зоны
+        const noBreakZones = breakPoints.filter(bp => 
+            bp.position >= minPosition && 
+            bp.position <= maxPosition &&
+            bp.priority < 0
+        );
+        
+        if (noBreakZones.length > 0) {
+            console.log('Обнаружена запретная зона для разрыва (секция с иконками), принудительно переносим на следующую страницу');
+            // Ищем точку ДО запретной зоны или ПОСЛЕ неё
+            const beforeZone = breakPoints.filter(bp => 
+                bp.position < minPosition && 
+                bp.position >= currentPosition + maxPageHeight * 0.5 &&
+                bp.priority > 0
+            ).pop(); // Берем последнюю подходящую точку перед зоной
+            
+            if (beforeZone) {
+                console.log(`Используем точку разрыва ПЕРЕД запретной зоной: ${beforeZone.position.toFixed(1)}мм (${beforeZone.reason})`);
+                return beforeZone.position;
+            }
+            
+            // Если нет точки перед зоной, ищем после
+            const afterZone = breakPoints.find(bp => 
+                bp.position > maxPosition &&
+                bp.priority > 0
+            );
+            
+            if (afterZone) {
+                console.log(`Используем точку разрыва ПОСЛЕ запретной зоны: ${afterZone.position.toFixed(1)}мм (${afterZone.reason})`);
+                return Math.min(afterZone.position, currentPosition + maxPageHeight * 0.9);
+            }
+        }
+        
+        // Если совсем нет подходящих точек, используем безопасную зону
         console.log('Нет подходящих точек разрыва, используем безопасную зону');
         return currentPosition + maxPageHeight - 30; // 30мм безопасная зона
     }
