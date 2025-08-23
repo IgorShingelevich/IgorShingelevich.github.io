@@ -174,7 +174,7 @@ function generateFullPDF() {
     
     document.body.appendChild(container);
     
-    // Генерируем PDF
+    // Генерируем PDF с улучшенной обработкой разрывов страниц
     setTimeout(() => {
         html2canvas(container, {
             scale: 2,
@@ -202,19 +202,82 @@ function generateFullPDF() {
             }
             
             const imgWidth = 210;
-            const pageHeight = 295;
+            const pageHeight = 297;
+            const margin = 10;
+            const contentHeight = pageHeight - (margin * 2);
             const imgHeight = (canvas.height * imgWidth) / canvas.width;
-            let heightLeft = imgHeight;
-            let position = 0;
             
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
+            console.log('PDF размеры:', imgWidth, 'x', imgHeight, 'мм, страница:', contentHeight, 'мм');
             
-            while (heightLeft >= 0) {
-                position = heightLeft - imgHeight;
-                pdf.addPage();
-                pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-                heightLeft -= pageHeight;
+            if (imgHeight <= contentHeight) {
+                pdf.addImage(imgData, 'PNG', margin, margin, imgWidth, imgHeight);
+            } else {
+                // Content-aware intelligent page breaking
+                console.log('Разбиваем на несколько страниц с анализом контента');
+                
+                // Анализируем структуру контента для определения естественных точек разрыва
+                const breakPoints = analyzeContentBreakPoints(container, canvas, imgHeight);
+                console.log('Найдены точки разрыва:', breakPoints.map(bp => `${bp.position.toFixed(1)}мм (${bp.reason})`));
+                
+                let yPosition = 0;
+                let pageNumber = 1;
+                
+                while (yPosition < imgHeight) {
+                    console.log(`Обрабатываем страницу ${pageNumber}`);
+                    
+                    if (pageNumber > 1) {
+                        pdf.addPage();
+                    }
+                    
+                    let currentPageHeight = contentHeight;
+                    const remainingHeight = imgHeight - yPosition;
+                    
+                    // Если это не последняя страница, ищем оптимальную точку разрыва
+                    if (remainingHeight > contentHeight) {
+                        const idealBreakPoint = yPosition + contentHeight;
+                        const optimalBreakPoint = findOptimalBreakPoint(breakPoints, idealBreakPoint, yPosition, contentHeight);
+                        
+                        currentPageHeight = optimalBreakPoint - yPosition;
+                        console.log(`Оптимальная точка разрыва: ${optimalBreakPoint.toFixed(1)}мм (высота страницы: ${currentPageHeight.toFixed(1)}мм)`);
+                    } else {
+                        // Последняя страница
+                        currentPageHeight = Math.min(contentHeight, remainingHeight);
+                        console.log(`Последняя страница: ${currentPageHeight.toFixed(1)}мм`);
+                    }
+                    
+                    const sourceY = (yPosition / imgHeight) * canvas.height;
+                    const sourceHeight = (currentPageHeight / imgHeight) * canvas.height;
+                    
+                    console.log(`Страница ${pageNumber}: yPosition=${yPosition.toFixed(1)}мм, height=${currentPageHeight.toFixed(1)}мм`);
+                    
+                    const tempCanvas = document.createElement('canvas');
+                    const tempCtx = tempCanvas.getContext('2d');
+                    tempCanvas.width = canvas.width;
+                    tempCanvas.height = sourceHeight;
+                    
+                    // Заливаем белым фоном
+                    tempCtx.fillStyle = '#ffffff';
+                    tempCtx.fillRect(0, 0, canvas.width, sourceHeight);
+                    
+                    tempCtx.drawImage(
+                        canvas,
+                        0, sourceY, canvas.width, sourceHeight,
+                        0, 0, canvas.width, sourceHeight
+                    );
+                    
+                    const pageImgData = tempCanvas.toDataURL('image/png');
+                    pdf.addImage(pageImgData, 'PNG', margin, margin, imgWidth, currentPageHeight);
+                    
+                    yPosition += currentPageHeight;
+                    pageNumber++;
+                    
+                    if (pageNumber > 10) {
+                        console.warn('Прерываем генерацию: слишком много страниц');
+                        break;
+                    }
+                }
+                
+                console.log(`PDF создан с ${pageNumber - 1} страницами`);
             }
             
             pdf.save(getPDFFilename());
@@ -232,7 +295,121 @@ function generateFullPDF() {
             hideLoadingIndicator();
             alert('Ошибка при генерации PDF: ' + error.message);
         });
-    }, 1000);
+    }, 1500);
+}
+
+// Функция для анализа структуры контента и определения естественных точек разрыва
+function analyzeContentBreakPoints(container, canvas, totalHeight) {
+    const breakPoints = [];
+    
+    // Находим все важные элементы контента
+    const importantElements = container.querySelectorAll(
+        'h1, h2, h3, h4, .section-title, .company, .education-item, .responsibilities, hr, .profile-img-wrapper'
+    );
+    
+    importantElements.forEach(element => {
+        const rect = element.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        
+        // Вычисляем относительную позицию элемента в контейнере
+        const relativeTop = rect.top - containerRect.top;
+        const positionInMM = (relativeTop / containerRect.height) * totalHeight;
+        
+        let reason = 'неизвестно';
+        let priority = 1; // 1 = низкий, 5 = высокий приоритет
+        
+        // Определяем тип элемента и его приоритет для разрыва
+        if (element.classList.contains('section-title') || element.tagName === 'H4') {
+            reason = 'заголовок секции';
+            priority = 5; // Высокий приоритет - хорошее место для разрыва
+        } else if (element.classList.contains('company')) {
+            reason = 'начало компании';
+            priority = 4; // Хорошее место для разрыва между работодателями
+        } else if (element.classList.contains('education-item')) {
+            reason = 'элемент образования';
+            priority = 3;
+        } else if (element.tagName === 'HR') {
+            reason = 'разделитель';
+            priority = 4; // Разделители - хорошие места для разрыва
+        } else if (element.tagName === 'H3') {
+            reason = 'заголовок работы';
+            priority = 3;
+        } else if (element.classList.contains('profile-img-wrapper')) {
+            reason = 'изображение профиля';
+            priority = 2;
+        } else {
+            reason = `элемент ${element.tagName.toLowerCase()}`;
+            priority = 2;
+        }
+        
+        breakPoints.push({
+            element: element,
+            position: positionInMM,
+            reason: reason,
+            priority: priority,
+            tagName: element.tagName,
+            className: element.className
+        });
+    });
+    
+    // Добавляем дополнительные точки между большими блоками списков
+    const listItems = container.querySelectorAll('.responsibilities li');
+    listItems.forEach((li, index) => {
+        // Добавляем точки разрыва между каждыми 3-4 элементами списка
+        if (index > 0 && index % 3 === 0) {
+            const rect = li.getBoundingClientRect();
+            const containerRect = container.getBoundingClientRect();
+            const relativeTop = rect.top - containerRect.top;
+            const positionInMM = (relativeTop / containerRect.height) * totalHeight;
+            
+            breakPoints.push({
+                element: li,
+                position: positionInMM,
+                reason: 'между элементами списка',
+                priority: 2,
+                tagName: 'LI',
+                className: li.className
+            });
+        }
+    });
+    
+    // Сортируем по позиции
+    breakPoints.sort((a, b) => a.position - b.position);
+    
+    return breakPoints;
+}
+
+// Функция для поиска оптимальной точки разрыва страницы
+function findOptimalBreakPoint(breakPoints, idealPosition, currentPosition, maxPageHeight) {
+    const minPosition = currentPosition + maxPageHeight * 0.7; // Минимум 70% страницы
+    const maxPosition = currentPosition + maxPageHeight * 1.1; // Максимум 110% страницы
+    
+    // Фильтруем точки разрыва в допустимом диапазоне
+    const viableBreakPoints = breakPoints.filter(bp => 
+        bp.position >= minPosition && bp.position <= maxPosition
+    );
+    
+    if (viableBreakPoints.length === 0) {
+        // Если нет подходящих точек, используем безопасную зону
+        console.log('Нет подходящих точек разрыва, используем безопасную зону');
+        return currentPosition + maxPageHeight - 30; // 30мм безопасная зона
+    }
+    
+    // Сортируем по приоритету (убывание) и близости к идеальной позиции (возрастание)
+    viableBreakPoints.sort((a, b) => {
+        const priorityDiff = b.priority - a.priority;
+        if (priorityDiff !== 0) return priorityDiff;
+        
+        // Если приоритеты равны, выбираем ближайший к идеальной позиции
+        const distanceA = Math.abs(a.position - idealPosition);
+        const distanceB = Math.abs(b.position - idealPosition);
+        return distanceA - distanceB;
+    });
+    
+    const optimalBreakPoint = viableBreakPoints[0];
+    console.log(`Выбрана точка разрыва: ${optimalBreakPoint.position.toFixed(1)}мм (${optimalBreakPoint.reason}, приоритет: ${optimalBreakPoint.priority})`);
+    
+    return optimalBreakPoint.position;
 }
 
 // Функция для применения стилей для PDF
@@ -292,6 +469,7 @@ function applyPDFStyles(element) {
             margin: 0;
             box-sizing: border-box;
             gap: 20px;
+            page-break-inside: avoid;
         `;
     }
     
@@ -370,6 +548,8 @@ function applyPDFStyles(element) {
             margin: 0 0 ${marginBottom} 0;
             padding: 0;
             line-height: 1.2;
+            page-break-after: avoid;
+            page-break-inside: avoid;
         `;
     });
     
@@ -392,6 +572,7 @@ function applyPDFStyles(element) {
         list.style.cssText = `
             margin: 0 0 10px 0;
             padding-left: 20px;
+            page-break-inside: avoid;
         `;
     });
     
@@ -406,13 +587,41 @@ function applyPDFStyles(element) {
         `;
     });
     
-    // Стили для секций
+    // Стили для секций с поддержкой разрывов страниц
     const sections = element.querySelectorAll('section');
     sections.forEach(section => {
         section.style.cssText = `
             margin-bottom: 20px;
             padding: 0;
+            page-break-inside: avoid;
         `;
+    });
+    
+    // Добавляем стили для важных блоков контента
+    const workItems = element.querySelectorAll('.company, .education-item');
+    workItems.forEach(item => {
+        item.style.cssText += ' page-break-inside: avoid; margin-bottom: 15px;';
+    });
+    
+    // Добавляем больше CSS стилей для предотвращения разрывов
+    const strongElements = element.querySelectorAll('strong');
+    strongElements.forEach(strong => {
+        strong.style.cssText += ' page-break-inside: avoid; page-break-after: avoid;';
+    });
+    
+    // Специальные стили для элементов списков с текстом
+    const listItems = element.querySelectorAll('li');
+    listItems.forEach(li => {
+        // Если элемент списка содержит strong + текст, делаем его неразрывным
+        if (li.querySelector('strong') && li.textContent.length > 50) {
+            li.style.cssText += ' page-break-inside: avoid; margin-bottom: 8px;';
+        }
+    });
+    
+    // Убеждаемся, что важные блоки работы не разрываются
+    const responsibilityItems = element.querySelectorAll('.responsibilities li');
+    responsibilityItems.forEach(item => {
+        item.style.cssText += ' page-break-inside: avoid;';
     });
     
     console.log('Стили применены');
