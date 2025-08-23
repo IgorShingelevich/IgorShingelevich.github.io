@@ -1,5 +1,21 @@
 {
+  "name": "igor-portfolio",
+  "version": "1.0.0",
+  "description": "Igor Shingelevich Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "test": "npx playwright test test-pdf-automation.js",
+    "test:headed": "npx playwright test test-pdf-automation.js --headed",
+    "test:debug": "npx playwright test test-pdf-automation.js --debug",
+    "install-playwright": "npx playwright install"
+  },
   "dependencies": {
     "@playwright/mcp": "^0.0.34"
-  }
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  },
+  "author": "Igor Shingelevich",
+  "license": "MIT"
 }

@@ -2,9 +2,15 @@
 function generatePDF() {
     console.log('Начинаем генерацию тестового PDF...');
     
-    // Проверяем загрузку библиотек
-    if (typeof jsPDF === 'undefined' || typeof html2canvas === 'undefined') {
-        console.error('Библиотеки не загружены!');
+    // Проверяем загрузку библиотек - исправленная проверка
+    const jsPDFAvailable = (typeof jsPDF !== 'undefined') || (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF);
+    const html2canvasAvailable = typeof html2canvas !== 'undefined';
+    
+    if (!jsPDFAvailable || !html2canvasAvailable) {
+        console.error('Библиотеки не загружены!', {
+            jsPDF: jsPDFAvailable ? 'доступна' : 'недоступна',
+            html2canvas: html2canvasAvailable ? 'доступна' : 'недоступна'
+        });
         const currentLang = document.documentElement.lang;
         const errorMessage = currentLang === 'ru' 
             ? 'Библиотеки PDF не загружены. Обновите страницу.'
@@ -57,14 +63,18 @@ function generatePDF() {
     }).then(canvas => {
         const imgData = canvas.toDataURL('image/png');
         
-        // Проверяем, как доступен jsPDF
+        // Проверяем, как доступен jsPDF - исправленная логика
         let pdf;
         if (typeof jsPDF !== 'undefined') {
+            // Прямой доступ к jsPDF
             if (jsPDF.jsPDF) {
                 pdf = new jsPDF.jsPDF('p', 'mm', 'a4');
             } else {
                 pdf = new jsPDF('p', 'mm', 'a4');
             }
+        } else if (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF) {
+            // Доступ через window.jspdf.jsPDF
+            pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
         } else {
             throw new Error('jsPDF не загружен');
         }
@@ -106,8 +116,11 @@ function generatePDF() {
 function generateFullPDF() {
     console.log('Начинаем генерацию полного PDF...');
     
-    // Проверяем загрузку библиотек
-    if (typeof jsPDF === 'undefined' || typeof html2canvas === 'undefined') {
+    // Проверяем загрузку библиотек - исправленная проверка
+    const jsPDFAvailable = (typeof jsPDF !== 'undefined') || (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF);
+    const html2canvasAvailable = typeof html2canvas !== 'undefined';
+    
+    if (!jsPDFAvailable || !html2canvasAvailable) {
         console.error('Библиотеки не загружены!');
         const currentLang = document.documentElement.lang;
         const errorMessage = currentLang === 'ru' 
@@ -172,14 +185,18 @@ function generateFullPDF() {
         }).then(canvas => {
             const imgData = canvas.toDataURL('image/png');
             
-            // Проверяем, как доступен jsPDF
+            // Проверяем, как доступен jsPDF - исправленная логика
             let pdf;
             if (typeof jsPDF !== 'undefined') {
+                // Прямой доступ к jsPDF
                 if (jsPDF.jsPDF) {
                     pdf = new jsPDF.jsPDF('p', 'mm', 'a4');
                 } else {
                     pdf = new jsPDF('p', 'mm', 'a4');
                 }
+            } else if (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF) {
+                // Доступ через window.jspdf.jsPDF
+                pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
             } else {
                 throw new Error('jsPDF не загружен');
             }
@@ -347,7 +364,10 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Проверяем загрузку библиотек через небольшую задержку
     setTimeout(() => {
-        if (typeof jsPDF !== 'undefined') {
+        // Проверяем jsPDF - исправленная проверка
+        const jsPDFAvailable = (typeof jsPDF !== 'undefined') || (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF);
+        
+        if (jsPDFAvailable) {
             console.log('✅ jsPDF загружена успешно');
         } else {
             console.warn('⚠️ jsPDF не загружена');
