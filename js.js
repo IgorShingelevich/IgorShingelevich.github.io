@@ -141,7 +141,7 @@ function generateFullPDF() {
     }
     
     // Создаем контейнер для PDF
-    const container = document.createElement('div');
+    let container = document.createElement('div');
     container.id = 'pdf-full-container';
     container.style.cssText = `
         position: fixed;
@@ -174,16 +174,125 @@ function generateFullPDF() {
     
     document.body.appendChild(container);
     
-    // Генерируем PDF с улучшенной обработкой разрывов страниц
+    // Генерируем PDF с улучшенной обработкой разрывов страниц и изображений
     setTimeout(() => {
         html2canvas(container, {
             scale: 2,
-            useCORS: false,
-            allowTaint: false,
+            useCORS: true,
+            allowTaint: true,
             backgroundColor: '#ffffff',
-            logging: true
+            logging: true,
+            foreignObjectRendering: false,
+            imageTimeout: 15000
         }).then(canvas => {
-            const imgData = canvas.toDataURL('image/png');
+            // Пытаемся экспортировать canvas с обработкой CORS ошибок
+            let imgData;
+            try {
+                imgData = canvas.toDataURL('image/png');
+                console.log('✅ Canvas экспортирован успешно с изображениями');
+            } catch (corsError) {
+                console.warn('⚠️ CORS ошибка при экспорте canvas с изображениями:', corsError.message);
+                
+                // Fallback: пересоздаем PDF без изображений но с правильной структурой
+                console.log('🔄 Пересоздаем PDF без изображений для избежания CORS...');
+                
+                // Создаем новый контейнер без изображений
+                const fallbackContainer = container.cloneNode(true);
+                
+                // Заменяем все изображения на текстовые плейсхолдеры
+                const allImages = fallbackContainer.querySelectorAll('img');
+                allImages.forEach(img => {
+                    const isProfilePhoto = img.closest('.profile-img-wrapper') !== null;
+                    const isSkillIcon = img.getAttribute('height') === '50' || img.closest('a') !== null;
+                    
+                    let replacement;
+                    if (isProfilePhoto) {
+                        // Аватарка - заменяем на стилизованный блок
+                        replacement = document.createElement('div');
+                        replacement.style.cssText = `
+                            width: 60mm;
+                            height: 60mm;
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                            border-radius: 50%;
+                            margin: 0 auto 10mm auto;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            color: white;
+                            font-size: 18pt;
+                            font-weight: bold;
+                            border: 2px solid #ddd;
+                        `;
+                        replacement.textContent = 'IS';
+                        console.log('🖼️ Заменили аватарку на стилизованный блок');
+                    } else if (isSkillIcon) {
+                        // Иконки навыков - заменяем на цветные бейджи
+                        const iconName = img.getAttribute('alt') || 
+                                      img.src.split('/').pop().split('.')[0] || 
+                                      'Tool';
+                        
+                        replacement = document.createElement('span');
+                        replacement.style.cssText = `
+                            display: inline-block;
+                            padding: 3px 8px;
+                            margin: 2px;
+                            background: linear-gradient(45deg, #4CAF50, #45a049);
+                            color: white;
+                            border-radius: 12px;
+                            font-size: 8pt;
+                            font-weight: bold;
+                            text-align: center;
+                            border: 1px solid #388e3c;
+                        `;
+                        replacement.textContent = iconName;
+                        console.log(`🏷️ Заменили иконку ${iconName} на цветной бейдж`);
+                    } else {
+                        // Остальные изображения
+                        replacement = document.createElement('span');
+                        replacement.textContent = `[${img.alt || 'Image'}]`;
+                        replacement.style.cssText = `
+                            display: inline-block;
+                            padding: 3px 6px;
+                            border: 1px solid #ccc;
+                            background-color: #f9f9f9;
+                            margin: 2px;
+                            font-size: 8pt;
+                            color: #666;
+                            border-radius: 3px;
+                        `;
+                    }
+                    
+                    if (img.parentNode) {
+                        img.parentNode.replaceChild(replacement, img);
+                    }
+                });
+                
+                // Удаляем старый контейнер и добавляем новый
+                document.body.removeChild(container);
+                document.body.appendChild(fallbackContainer);
+                
+                // Пересоздаем canvas без изображений
+                return html2canvas(fallbackContainer, {
+                    scale: 2,
+                    useCORS: false,
+                    allowTaint: false,
+                    backgroundColor: '#ffffff',
+                    logging: true,
+                    foreignObjectRendering: false
+                }).then(fallbackCanvas => {
+                    imgData = fallbackCanvas.toDataURL('image/png');
+                    console.log('✅ Fallback canvas создан успешно');
+                    
+                    // Обновляем ссылку на контейнер для последующей очистки
+                    container = fallbackContainer;
+                    return fallbackCanvas;
+                });
+            }
+            
+            return canvas;
+        }).then(finalCanvas => {
+            // Используем imgData, который уже был получен в предыдущем блоке
+            const canvas = finalCanvas;
             
             // Проверяем, как доступен jsPDF - исправленная логика
             let pdf;
@@ -412,7 +521,7 @@ function findOptimalBreakPoint(breakPoints, idealPosition, currentPosition, maxP
     return optimalBreakPoint.position;
 }
 
-// Функция для применения стилей для PDF
+// Функция для применения стилей для PDF с поддержкой изображений
 function applyPDFStyles(element) {
     console.log('Применяем стили для PDF...');
     
@@ -424,23 +533,101 @@ function applyPDFStyles(element) {
         }
     });
     
-    // Заменяем изображения на текст
+    // Обрабатываем изображения для PDF
     const images = element.querySelectorAll('img');
     images.forEach(img => {
-        const imgText = document.createElement('span');
-        imgText.textContent = `[${img.alt || 'Image'}]`;
-        imgText.style.cssText = `
-            display: inline-block;
-            padding: 3px 6px;
-            border: 1px solid #ccc;
-            background-color: #f9f9f9;
-            margin: 2px;
-            font-size: 8pt;
-            color: #666;
-            border-radius: 3px;
-        `;
-        if (img.parentNode) {
-            img.parentNode.replaceChild(imgText, img);
+        // Проверяем тип изображения
+        const isProfilePhoto = img.closest('.profile-img-wrapper') !== null;
+        const isSkillIcon = img.getAttribute('height') === '50' || img.closest('a') !== null;
+        
+        if (isProfilePhoto) {
+            // Аватарка - сохраняем как изображение, но уменьшаем размер
+            img.style.cssText = `
+                width: 60mm;
+                height: 60mm;
+                object-fit: cover;
+                border-radius: 50%;
+                margin: 0 auto 10mm auto;
+                display: block;
+                border: 2px solid #ddd;
+            `;
+            console.log('Обрабатываем аватарку для PDF');
+        } else if (isSkillIcon) {
+            // Иконки навыков - сохраняем как маленькие изображения
+            img.style.cssText = `
+                width: 6mm;
+                height: 6mm;
+                object-fit: contain;
+                margin: 1mm;
+                display: inline-block;
+                vertical-align: middle;
+                border: 1px solid #eee;
+                border-radius: 2px;
+                padding: 1mm;
+            `;
+            
+            // Добавляем подпись к иконке для ясности
+            const iconName = img.getAttribute('alt') || 
+                          img.src.split('/').pop().split('.')[0] || 
+                          'Tool';
+            
+            // Создаем контейнер для иконки с подписью
+            const iconContainer = document.createElement('span');
+            iconContainer.style.cssText = `
+                display: inline-block;
+                text-align: center;
+                margin: 2mm;
+                vertical-align: top;
+            `;
+            
+            const iconLabel = document.createElement('div');
+            iconLabel.textContent = iconName;
+            iconLabel.style.cssText = `
+                font-size: 6pt;
+                color: #666;
+                margin-top: 1mm;
+                line-height: 1;
+                text-align: center;
+            `;
+            
+            // Заменяем изображение на контейнер с иконкой и подписью
+            if (img.parentNode) {
+                iconContainer.appendChild(img.cloneNode());
+                iconContainer.appendChild(iconLabel);
+                img.parentNode.replaceChild(iconContainer, img);
+            }
+            
+            console.log(`Обрабатываем иконку навыка: ${iconName}`);
+        } else {
+            // Остальные изображения заменяем на текст
+            const imgText = document.createElement('span');
+            imgText.textContent = `[${img.alt || 'Image'}]`;
+            imgText.style.cssText = `
+                display: inline-block;
+                padding: 3px 6px;
+                border: 1px solid #ccc;
+                background-color: #f9f9f9;
+                margin: 2px;
+                font-size: 8pt;
+                color: #666;
+                border-radius: 3px;
+            `;
+            if (img.parentNode) {
+                img.parentNode.replaceChild(imgText, img);
+            }
+        }
+    });
+    
+    // Обрабатываем ссылки вокруг иконок навыков
+    const skillLinks = element.querySelectorAll('a[rel="noopener noreferrer"]');
+    skillLinks.forEach(link => {
+        // Убираем ссылку, оставляем только содержимое
+        if (link.parentNode && link.innerHTML.trim()) {
+            const content = link.innerHTML;
+            const span = document.createElement('span');
+            span.innerHTML = content;
+            span.style.cssText = 'display: inline-block;';
+            link.parentNode.replaceChild(span, link);
         }
     });
     
