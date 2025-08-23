@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Test</title>
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js.js"></script>
+</head>
+<body>
+    <h1>PDF Generation Test</h1>
+    <p>This is a test page for PDF generation.</p>
+    
+    <button onclick="generatePDF()">Test PDF</button>
+    <button onclick="generateFullPDF()">Full PDF</button>
+    
+    <div id="test-content">
+        <h2>Test Content</h2>
+        <p>This content should appear in the PDF.</p>
+        <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+    </div>
+</body>
+</html>

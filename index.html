@@ -7,6 +7,34 @@
     <title>QA Shingelevich CV</title>
     <link href="style.css" rel="stylesheet">
     <script crossorigin="anonymous" src="https://kit.fontawesome.com/84affb6238.js"></script>
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Alternative sources -->
+    <script>
+        // Проверяем загрузку библиотек и загружаем альтернативные источники при необходимости
+        window.addEventListener('load', function() {
+            if (typeof html2canvas === 'undefined') {
+                console.log('Loading html2canvas from alternative source...');
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';
+                document.head.appendChild(script);
+            }
+            
+            if (typeof jsPDF === 'undefined') {
+                console.log('Loading jsPDF from alternative source...');
+                const script = document.createElement('script');
+                script.src = 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js';
+                script.onload = function() {
+                    console.log('jsPDF loaded successfully from alternative source');
+                };
+                script.onerror = function() {
+                    console.error('Failed to load jsPDF from alternative source');
+                };
+                document.head.appendChild(script);
+            }
+        });
+    </script>
     <script src="js.js"></script>
 </head>
 <body>
