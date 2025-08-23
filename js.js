@@ -254,12 +254,13 @@ function applyPDFStyles(element) {
         imgText.textContent = `[${img.alt || 'Image'}]`;
         imgText.style.cssText = `
             display: inline-block;
-            padding: 5px;
+            padding: 3px 6px;
             border: 1px solid #ccc;
             background-color: #f9f9f9;
-            margin: 5px;
-            font-size: 10pt;
+            margin: 2px;
+            font-size: 8pt;
             color: #666;
+            border-radius: 3px;
         `;
         if (img.parentNode) {
             img.parentNode.replaceChild(imgText, img);
@@ -276,27 +277,142 @@ function applyPDFStyles(element) {
         display: block;
         width: 100%;
         box-sizing: border-box;
+        line-height: 1.4;
     `;
     
-    // Стили для контейнеров
-    const containers = element.querySelectorAll('.container, .left-panel, .right-panel');
-    containers.forEach(container => {
-        container.style.cssText = `
-            display: block;
+    // Стили для основного контейнера - сохраняем двухколоночную структуру
+    const mainContainer = element.querySelector('.container');
+    if (mainContainer) {
+        mainContainer.style.cssText = `
+            display: flex;
+            flex-direction: row;
             width: 100%;
             background: white;
-            border: 1px solid #ddd;
-            margin-bottom: 20px;
-            padding: 20px;
+            padding: 0;
+            margin: 0;
             box-sizing: border-box;
+            gap: 20px;
+        `;
+    }
+    
+    // Стили для левой панели
+    const leftPanel = element.querySelector('.left-panel');
+    if (leftPanel) {
+        leftPanel.style.cssText = `
+            flex: 0 0 35%;
+            background: white;
+            padding: 15px;
+            margin: 0;
+            box-sizing: border-box;
+            border-right: 2px solid #eee;
+        `;
+    }
+    
+    // Стили для правой панели
+    const rightPanel = element.querySelector('.right-panel');
+    if (rightPanel) {
+        rightPanel.style.cssText = `
+            flex: 1;
+            background: white;
+            padding: 15px;
+            margin: 0;
+            box-sizing: border-box;
+        `;
+    }
+    
+    // Стили для полноширинной секции
+    const fullWidthSection = element.querySelector('.full-width-section');
+    if (fullWidthSection) {
+        fullWidthSection.style.cssText = `
+            width: 100%;
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            box-sizing: border-box;
+            border-top: 2px solid #eee;
+        `;
+    }
+    
+    // Стили для заголовков
+    const headings = element.querySelectorAll('h1, h2, h3, h4');
+    headings.forEach(heading => {
+        const level = heading.tagName.toLowerCase();
+        let fontSize, marginBottom, fontWeight;
+        
+        switch(level) {
+            case 'h1':
+                fontSize = '18pt';
+                marginBottom = '10px';
+                fontWeight = 'bold';
+                break;
+            case 'h2':
+                fontSize = '14pt';
+                marginBottom = '8px';
+                fontWeight = 'bold';
+                break;
+            case 'h3':
+                fontSize = '12pt';
+                marginBottom = '6px';
+                fontWeight = 'bold';
+                break;
+            case 'h4':
+                fontSize = '11pt';
+                marginBottom = '5px';
+                fontWeight = 'bold';
+                break;
+        }
+        
+        heading.style.cssText = `
+            color: black;
+            font-family: Arial, sans-serif;
+            font-size: ${fontSize};
+            font-weight: ${fontWeight};
+            margin: 0 0 ${marginBottom} 0;
+            padding: 0;
+            line-height: 1.2;
         `;
     });
     
-    // Стили для текста
-    const textElements = element.querySelectorAll('h1, h2, h3, h4, p, li, a');
+    // Стили для параграфов и списков
+    const textElements = element.querySelectorAll('p, li');
     textElements.forEach(el => {
-        el.style.color = 'black';
-        el.style.fontFamily = 'Arial, sans-serif';
+        el.style.cssText = `
+            color: black;
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.4;
+            margin: 0 0 8px 0;
+            padding: 0;
+        `;
+    });
+    
+    // Стили для списков
+    const lists = element.querySelectorAll('ul, ol');
+    lists.forEach(list => {
+        list.style.cssText = `
+            margin: 0 0 10px 0;
+            padding-left: 20px;
+        `;
+    });
+    
+    // Стили для разделителей
+    const separators = element.querySelectorAll('hr');
+    separators.forEach(hr => {
+        hr.style.cssText = `
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 10px 0;
+            padding: 0;
+        `;
+    });
+    
+    // Стили для секций
+    const sections = element.querySelectorAll('section');
+    sections.forEach(section => {
+        section.style.cssText = `
+            margin-bottom: 20px;
+            padding: 0;
+        `;
     });
     
     console.log('Стили применены');
