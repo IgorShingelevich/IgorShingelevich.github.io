@@ -8,10 +8,12 @@
     "test": "npx playwright test test-pdf-automation.js",
     "test:headed": "npx playwright test test-pdf-automation.js --headed",
     "test:debug": "npx playwright test test-pdf-automation.js --debug",
-    "install-playwright": "npx playwright install"
+    "install-playwright": "npx playwright install",
+    "test:css": "node css_test.js"
   },
   "dependencies": {
-    "@playwright/mcp": "^0.0.34"
+    "@playwright/mcp": "^0.0.34",
+    "puppeteer": "^21.0.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.40.0"
