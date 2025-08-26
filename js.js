@@ -2,111 +2,64 @@
 function generatePDF() {
     console.log('Начинаем генерацию тестового PDF...');
     
-    // Проверяем загрузку библиотек - исправленная проверка
-    const jsPDFAvailable = (typeof jsPDF !== 'undefined') || (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF);
-    const html2canvasAvailable = typeof html2canvas !== 'undefined';
-    
-    if (!jsPDFAvailable || !html2canvasAvailable) {
-        console.error('Библиотеки не загружены!', {
-            jsPDF: jsPDFAvailable ? 'доступна' : 'недоступна',
-            html2canvas: html2canvasAvailable ? 'доступна' : 'недоступна'
-        });
-        const currentLang = document.documentElement.lang;
-        const errorMessage = currentLang === 'ru' 
-            ? 'Библиотеки PDF не загружены. Обновите страницу.'
-            : 'PDF libraries not loaded. Please refresh the page.';
-        alert(errorMessage);
+    // Простая проверка загрузки библиотек
+    if (typeof html2canvas === 'undefined' || typeof jsPDF === 'undefined') {
+        console.error('Библиотеки PDF не загружены!');
+        alert('PDF библиотеки не загружены. Попробуйте обновить страницу.');
         return;
     }
     
+    // Показываем индикатор загрузки
     showLoadingIndicator();
     
-    // Создаем тестовый контент
-    const currentLang = document.documentElement.lang;
-    const testContent = `
-        <div style="padding: 20px; font-family: Arial, sans-serif; color: black; background: white;">
-            <h1 style="color: #333; text-align: center;">${getDocumentTitle()}</h1>
-            <h2 style="color: #666; text-align: center;">${getDocumentSubtitle()}</h2>
-            <hr style="margin: 20px 0;">
-            <p style="font-size: 18pt; font-weight: bold; color: red; text-align: center;">
-                ЕСТЬ
-            </p>
-            <p>Тестовый PDF создан: ${new Date().toLocaleString()}</p>
-        </div>
+    // Создаем простой тестовый контент
+    const testContent = document.createElement('div');
+    testContent.style.cssText = `
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        color: black;
+        background: white;
+        width: 800px;
+        margin: 0 auto;
     `;
     
-    // Создаем видимый контейнер
-    const container = document.createElement('div');
-    container.id = 'pdf-test-container';
-    container.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 210mm;
-        background: white;
-        padding: 20mm;
-        font-size: 12pt;
-        z-index: 9998;
-        box-shadow: 0 0 10px rgba(0,0,0,0.3);
-        border: 1px solid #ccc;
+    testContent.innerHTML = `
+        <h1 style="color: #333; text-align: center;">Igor Shingelevich</h1>
+        <h2 style="color: #666; text-align: center;">QA Automation Engineer</h2>
+        <hr style="margin: 20px 0;">
+        <p style="font-size: 18px; font-weight: bold; color: green; text-align: center;">
+            ✅ PDF ГЕНЕРАЦИЯ РАБОТАЕТ!
+        </p>
+        <p>Тестовый PDF создан: ${new Date().toLocaleString()}</p>
+        <p>Версия: 1.0</p>
     `;
-    container.innerHTML = testContent;
-    document.body.appendChild(container);
+    
+    document.body.appendChild(testContent);
     
     // Генерируем PDF
-    html2canvas(container, {
+    html2canvas(testContent, {
         scale: 2,
-        useCORS: false,
-        allowTaint: false,
-        backgroundColor: '#ffffff',
-        logging: true
+        backgroundColor: '#ffffff'
     }).then(canvas => {
         const imgData = canvas.toDataURL('image/png');
-        
-        // Проверяем, как доступен jsPDF - исправленная логика
-        let pdf;
-        if (typeof jsPDF !== 'undefined') {
-            // Прямой доступ к jsPDF
-            if (jsPDF.jsPDF) {
-                pdf = new jsPDF.jsPDF('p', 'mm', 'a4');
-            } else {
-                pdf = new jsPDF('p', 'mm', 'a4');
-            }
-        } else if (typeof window.jspdf !== 'undefined' && window.jspdf.jsPDF) {
-            // Доступ через window.jspdf.jsPDF
-            pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
-        } else {
-            throw new Error('jsPDF не загружен');
-        }
+        const pdf = new jsPDF('p', 'mm', 'a4');
         
         const imgWidth = 210;
-        const pageHeight = 295;
         const imgHeight = (canvas.height * imgWidth) / canvas.width;
-        let heightLeft = imgHeight;
-        let position = 0;
         
-        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
+        pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+        pdf.save('Igor_Shingelevich_Test_CV.pdf');
         
-        while (heightLeft >= 0) {
-            position = heightLeft - imgHeight;
-            pdf.addPage();
-            pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-            heightLeft -= pageHeight;
-        }
-        
-        pdf.save(getPDFFilename());
-        document.body.removeChild(container);
+        // Убираем тестовый контент
+        document.body.removeChild(testContent);
         hideLoadingIndicator();
         
-        const currentLang = document.documentElement.lang;
-        const successMessage = currentLang === 'ru' 
-            ? 'Тестовый PDF создан успешно!'
-            : 'Test PDF created successfully!';
-        alert(successMessage);
+        alert('Тестовый PDF успешно создан!');
     }).catch(error => {
         console.error('Ошибка генерации PDF:', error);
-        document.body.removeChild(container);
+        if (testContent.parentNode) {
+            document.body.removeChild(testContent);
+        }
         hideLoadingIndicator();
         alert('Ошибка при генерации PDF: ' + error.message);
     });

@@ -1,0 +1,213 @@
+{
+  "name": "Igor Shingelevich",
+  "title": "QA Automation Engineer",
+  "about": "Over 3+ years of experience in the IT industry in the field of testing and quality assurance, extensive experience in the area of WEB UI and API testing, including manual and auto-testing. Stack: Java 17, JUnit 5, RestAssured/WebClient, Selenium, Allure, Maven.",
+  "education": "Education",
+  "experience": "Work Experience",
+  "stack": "Stack",
+  "languages": "Languages",
+  "hardSkills": "Hard Skills",
+  "softSkills": "Soft Skills",
+  "skills": {
+    "uiTestingTools": "UI Testing Automation tools",
+    "apiTestingTools": "REST API Testing Automation tools",
+    "functionalTestingTools": "Functional Testing tools"
+  },
+  "educationContent": [
+    {
+      "year": "2021",
+      "institution": "QA Guru",
+      "degree": "QA Automation Engineer"
+    },
+    {
+      "year": "2006 - 2013",
+      "institution": "South Federal University",
+      "degree": ""
+    }
+  ],
+  "experienceContent": [
+    {
+      "period": "November 2022 - now",
+      "company": "Performance Lab",
+      "position": "QA Automation Engineer (Sberbank Project)",
+      "responsibilities": [
+        {
+          "title": "Cross-framework development.",
+          "description": "Creation and maintenance of test framework on Java 17 for black box testing automation."
+        },
+        {
+          "title": "API layer of system facade.",
+          "description": "Full responsibility for cataloging, populating and updating API layer of test framework."
+        },
+        {
+          "title": "REST API client classes.",
+          "description": "Creation based on OpenAPI generator collection of client classes for each endpoint using Maven profiles."
+        },
+        {
+          "title": "Framework architecture.",
+          "description": "Implementation of business classes using polymorphism and dependency injection for separation of concerns."
+        },
+        {
+          "title": "Parameterized tests.",
+          "description": "Development using @EnumSource and @MethodSource for increased project observability."
+        },
+        {
+          "title": "Complex test structure.",
+          "description": "BeforeEach at BaseTest and entity levels with \"dead horse\" principle for run optimization."
+        },
+        {
+          "title": "Daily runs.",
+          "description": "Critical and smoke tests with analysis of flaky cases and constant monitoring of problematic areas."
+        },
+        {
+          "title": "Team collaboration.",
+          "description": "Providing pre-conditions for UI layer, integration tests and training colleagues."
+        }
+      ]
+    },
+    {
+      "period": "2021 - 2022",
+      "company": "Gasworkers",
+      "position": "Functional Tester",
+      "responsibilities": [
+        {
+          "title": "Junit.",
+          "description": "Implemented dynamic user creation with Junit Extension. Assign the business roles to the browser instances during the test execution. Implemented soft assertions to collect all the assertions and report them at the end of the test."
+        },
+        {
+          "title": "RestAssured.",
+          "description": "Covered behavior of the system with on API level following the user stories. Implemented state transition approach, with the business logic in mind, to describe possible states of the system with the chain of API requests."
+        },
+        {
+          "title": "Selenide.",
+          "description": "Implemented diverse POM structure to describe different user roles. Created context of pages/components to the given role. Following the business logic, described the state transition of the UI components for each given state within the context of different roles."
+        },
+        {
+          "title": "Allure Reports.",
+          "description": "Integrated Allure reports for clear and insightful test reporting."
+        },
+        {
+          "title": "Jenkins.",
+          "description": "Setting up Jenkins for a project. Running tests in Jenkins."
+        }
+      ]
+    }
+  ],
+  "stackList": [
+    "Java 17",
+    "JUnit 5", 
+    "Selenium",
+    "RestAssured",
+    "WebClient 5",
+    "Maven",
+    "Allure",
+    "AssertJ",
+    "OpenAPI Generator",
+    "JUnit Pioneer"
+  ],
+  "languagesList": [
+    "Russian - native",
+    "English - fluent"
+  ],
+  "hardSkillsContent": [
+    {
+      "title": "Java 17:",
+      "items": [
+        "OOP Principles: encapsulation, inheritance, polymorphism, abstraction",
+        "Collections Framework: Map, List, Stream API",
+        "Access Modifiers: public, private, protected, default",
+        "Exceptions: checked/unchecked, handling",
+        "Advanced Features: Enums, switch expressions, method overriding/overloading"
+      ]
+    },
+    {
+      "title": "JUnit 5:",
+      "items": [
+        "Annotations: @Test, @BeforeEach, @AfterEach, @ParameterizedTest",
+        "Parameterization: @EnumSource, @MethodSource", 
+        "Extensions: JUnit Pioneer for test retry management",
+        "Test Structure: BeforeEach at BaseTest and entity levels",
+        "\"Dead Horse\" Principle: stopping testing on critical errors"
+      ]
+    },
+    {
+      "title": "API Testing:",
+      "items": [
+        "RestAssured: serialization, Spec Builder, logging, DTO validation",
+        "WebClient 5: migration from RestAssured for backend integration",
+        "OpenAPI Generator: automatic generation of REST client classes",
+        "Architecture: separation into REST clients and business classes",
+        "Injection: dependency injection for polymorphism"
+      ]
+    },
+    {
+      "title": "UI Testing:",
+      "items": [
+        "Selenium: DOM structure, CSS/XPath locators",
+        "Configuration: browser setup, timeouts, waits",
+        "POM: Page Object Model for different user roles",
+        "File Operations: upload/download files"
+      ]
+    },
+    {
+      "title": "Framework Libraries:",
+      "items": [
+        "AssertJ: Fluent assertions, Soft Assertions, withFailMessages, Extracting, Filter",
+        "Allure: extensive use of annotations, step parameterization",
+        "Maven: profiles for different settings, dependency management",
+        "JUnit Pioneer: test retry management"
+      ]
+    },
+    {
+      "title": "Infrastructure:",
+      "items": [
+        "Version Control: Git (clone, pull, checkout, merge, commit, fetch)",
+        "CI/CD: Jenkins, test run automation",
+        "Containerization: Docker (pull, start, stop, ps -a, rm, images)",
+        "Reporting: Allure Reports"
+      ]
+    }
+  ],
+  "softSkillsContent": [
+    {
+      "title": "Team Collaboration:",
+      "items": [
+        "Improving interaction between manual and automated testers",
+        "Training colleagues: manual testers learned to run tests independently and analyze errors",
+        "Code Review: regular refactoring and improvement suggestions"
+      ]
+    },
+    {
+      "title": "Feedback:",
+      "items": [
+        "Quick response to feedback to reduce test run analysis time",
+        "Analytics: constant monitoring of flaky tests and problematic areas",
+        "Daily runs: critical and smoke tests with result analysis"
+      ]
+    },
+    {
+      "title": "Architectural Thinking:",
+      "items": [
+        "Development of complex test framework structure",
+        "Principle of separation of concerns between layers",
+        "Optimization of test run performance"
+      ]
+    }
+  ],
+  "footer": {
+    "downloads": "Downloads",
+    "testPdf": "Test PDF",
+    "fullPdf": "Full PDF",
+    "socialLinks": "Social Links",
+    "contactDetails": "Contact Details",
+    "city": "Moscow",
+    "phone": "+7 985 546 92 39",
+    "email": "shingelevich@gmail.com"
+  },
+  "pdf": {
+    "generating": "Generating PDF...",
+    "success": "PDF generated successfully!",
+    "error": "Failed to generate PDF",
+    "librariesNotLoaded": "PDF libraries not loaded. Please refresh the page."
+  }
+}

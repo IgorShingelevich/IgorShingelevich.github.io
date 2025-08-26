@@ -5,11 +5,23 @@
   "main": "index.html",
   "scripts": {
     "start": "python -m http.server 8000",
-    "test": "npx playwright test test-pdf-automation.js",
-    "test:headed": "npx playwright test test-pdf-automation.js --headed",
-    "test:debug": "npx playwright test test-pdf-automation.js --debug",
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:ui": "npx playwright test --ui",
     "install-playwright": "npx playwright install",
-    "test:css": "node css_test.js"
+    "test:css": "npx playwright test tests/css-*.spec.js",
+    "test:css:structure": "npx playwright test tests/css-structure.spec.js",
+    "test:css:components": "npx playwright test tests/css-components.spec.js",
+    "test:css:responsive": "npx playwright test tests/css-responsive.spec.js",
+    "test:css:performance": "npx playwright test tests/css-performance.spec.js",
+    "test:css:cross-browser": "npx playwright test tests/css-cross-browser.spec.js",
+    "test:css:pdf": "npx playwright test tests/css-pdf-compatibility.spec.js",
+    "test:css:final": "npx playwright test tests/css-final-validation.spec.js",
+    "test:css:report": "npx playwright show-report",
+    "test:css:update-snapshots": "npx playwright test --update-snapshots",
+    "test:pdf": "npx playwright test test-pdf-automation.js",
+    "test:legacy": "node css_test.js"
   },
   "dependencies": {
     "@playwright/mcp": "^0.0.34",
