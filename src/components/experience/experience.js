@@ -102,6 +102,10 @@ class CVExperienceComponent extends HTMLElement {
           <i class="fas fa-user"></i>
           ${exp.position}
         </div>
+        ${exp.project ? `<div class="experience-project">
+          <i class="fas fa-project-diagram"></i>
+          ${exp.project}
+        </div>` : ''}
         <div class="experience-responsibilities">
           ${exp.responsibilities.map(resp => `
             <div class="responsibility-item">
@@ -110,6 +114,10 @@ class CVExperienceComponent extends HTMLElement {
             </div>
           `).join('')}
         </div>
+        ${exp.tools ? `<div class="experience-tools">
+          <i class="fas fa-tools"></i>
+          <strong>${exp.tools}</strong>
+        </div>` : ''}
       </div>
     `).join('');
   }
@@ -242,10 +250,52 @@ class CVExperienceComponent extends HTMLElement {
           font-size: 1.1rem;
           font-weight: 600;
           color: var(--color-text-secondary, #666666);
-          margin-bottom: 1.5rem;
+          margin-bottom: 1rem;
           display: flex;
           align-items: center;
           gap: 0.5rem;
+        }
+        
+        .experience-project {
+          font-size: 0.95rem;
+          color: var(--color-text-secondary, #666666);
+          margin-bottom: 1.5rem;
+          padding: 1rem;
+          background: rgba(30, 102, 116, 0.05);
+          border-radius: 8px;
+          border-left: 3px solid var(--color-primary, #1e6674);
+          line-height: 1.6;
+          display: flex;
+          align-items: flex-start;
+          gap: 0.5rem;
+        }
+        
+        .experience-project i {
+          color: var(--color-primary, #1e6674);
+          margin-top: 0.2rem;
+          flex-shrink: 0;
+        }
+        
+        .experience-tools {
+          font-size: 0.9rem;
+          color: var(--color-text-secondary, #666666);
+          margin-top: 1.5rem;
+          padding: 0.75rem;
+          background: rgba(45, 45, 45, 0.03);
+          border-radius: 6px;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+        }
+        
+        .experience-tools i {
+          color: var(--color-primary, #1e6674);
+          flex-shrink: 0;
+        }
+        
+        .experience-tools strong {
+          color: var(--color-text-primary, #2d2d2d);
+          font-weight: 600;
         }
         
         .experience-responsibilities {
@@ -338,6 +388,18 @@ class CVExperienceComponent extends HTMLElement {
             font-size: 1rem;
           }
           
+          .experience-project {
+            font-size: 0.9rem;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+          }
+          
+          .experience-tools {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            margin-top: 1rem;
+          }
+          
           .responsibility-description {
             text-align: left;
           }
@@ -374,6 +436,29 @@ class CVExperienceComponent extends HTMLElement {
             flex-direction: column;
             align-items: flex-start;
             gap: 0.25rem;
+          }
+          
+          .experience-project {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+            flex-direction: column;
+            gap: 0.5rem;
+          }
+          
+          .experience-project i {
+            align-self: flex-start;
+          }
+          
+          .experience-tools {
+            font-size: 0.8rem;
+            padding: 0.5rem;
+            flex-direction: column;
+            gap: 0.25rem;
+            align-items: flex-start;
+          }
+          
+          .experience-tools i {
+            align-self: flex-start;
           }
           
           .responsibility-item {

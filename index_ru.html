@@ -121,12 +121,24 @@
                     <div class="date">
                         <h3><i class="fas fa-calendar-alt"></i> 2021 <i class="fas fa-graduation-cap"></i> QA Guru</h3>
                     </div>
-                    <p>Инженер по автоматизации тестирования QA</p>
+                    <p>Инженер по автоматизации тестирования</p>
                 </div>
                 <div class="education-item">
                     <div class="date">
-                        <h3><i class="fas fa-calendar-alt"></i> 2006 - 2013 <i class="fas fa-graduation-cap"></i> Южный
-                            Федеральный Университет</h3>
+                        <h3><i class="fas fa-calendar-alt"></i> 2020 <i class="fas fa-graduation-cap"></i> Freecodecamp</h3>
+                    </div>
+                    <p>Адаптивный Web дизайн, HTML, CSS</p>
+                </div>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2020 <i class="fas fa-graduation-cap"></i> HTML Academy</h3>
+                    </div>
+                    <p>Основы Веб разработки, Web дизайн, HTML, CSS, JavaScript</p>
+                </div>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2006 <i class="fas fa-graduation-cap"></i> Южный
+                            федеральный университет, Ростов-на-Дону</h3>
                     </div>
                 </div>
             </section>
@@ -140,77 +152,76 @@
                     <div class="description">
 
                         <div class="company">
-                            <h3><i class="fas fa-calendar-alt"></i> Ноябрь 2022 - настоящее время <i
+                            <h3><i class="fas fa-calendar-alt"></i> Ноябрь 2023 - По настоящее время <i
                                     class="fas fa-building"></i>
-                                Performance Lab</h3>
-                            <h4><i class="fas fa-user"></i> QA Automation Engineer (Проект Сбербанк)</h4>
+                                ООО Перфоманс Лаб</h3>
+                            <h4><i class="fas fa-user"></i> Инженер по автоматизированному тестированию</h4>
+                            <p><strong>Проект:</strong> Сбер. Проект решает задачу коммивояжера для управления агентами и объектами инкассации. Тестирование на проекте организовано по методу черного ящика. Бэкенд состоит из нескольких компонентов. Я занимаюсь тестированием фасада системы - компонента, который обеспечивает взаимодействие с конечным пользователем.</p>
                             <div class="responsibilities">
                                 <ul>
                                     <li>
-                                        <strong>Разработка кросс-фреймворка.</strong> Создание и поддержка тестового фреймворка на Java 17 для автоматизации тестирования черного ящика.
+                                        <strong>Разработка автоматизированных тестов на Java.</strong> Разработка автотестов UI на Java Selenium; разработка автотестов API на Java Rest Assured; ведение отчетности в Allure Reports; написание SQL запросов и работа с БД (PostgreSQL); работа со сборщиком проекта Maven.
                                     </li>
                                     <li>
-                                        <strong>API-слой фасада системы.</strong> Полная ответственность за каталогизацию, наполнение и обновление API-слоя тестового фреймворка.
+                                        <strong>Разработка и внедрение API-слоя для фреймворка.</strong> Создал API-слой для фреймворка, который раньше содержал только UI-тесты. API-слой реализован в отдельном модуле и включает генерацию DTO-моделей на основе Swagger с помощью OpenApi Generator. Для каждого эндпоинта написан класс RestController с шагами наполнения исходящих DTO и вызовом методов эндпоинта. Бизнес-шаги, требующие взаимодействия нескольких контроллеров, вынесены в отдельные классы.
                                     </li>
                                     <li>
-                                        <strong>REST API клиент-классы.</strong> Создание на основе OpenAPI генератора коллекции клиент-классов для каждого endpoint с использованием Maven профилей.
+                                        <strong>Многомодульный проект с использованием Maven Dependency Management.</strong> Создал многомодульный проект с использованием Maven Dependency Management для последовательной сборки с единообразным управлением зависимостями для родительского модуля и модулей наследников.
                                     </li>
                                     <li>
-                                        <strong>Архитектура фреймворка.</strong> Реализация бизнес-классов с использованием полиморфизма и dependency injection для разделения ответственности.
+                                        <strong>Allure: аннотации и параметризация шагов.</strong> Методы сопровождаются описанием шагов для Allure: аннотация Step, Allure.step(), а также шаги Allure с лямбда-выражениями. Шаги Allure параметризованы. Внедрил практику использования файла categories.json для группировки ошибок. На основе маски из описания ошибки в проверках as() устанавливается соответствие ошибок нескольким категориям.
                                     </li>
                                     <li>
-                                        <strong>Параметризованные тесты.</strong> Разработка с использованием @EnumSource и @MethodSource для повышения обзорабельности проекта.
+                                        <strong>Fail-fast обвязка и механизмы восстановления.</strong> На основе методов REST-контроллеров и бизнес-шагов реализованы: прекондишены и вспомогательные методы для тестов на UI-слое фреймворка; fail-fast обвязка в абстрактных тестовых классах верхнего уровня. Принцип «дохлой лошади» позволил оперативно выявлять критические сбои, делающие дальнейший запуск тестов в классах-наследниках нецелесообразным, и получать быструю обратную связь. Обвязка распространяется как на API, так и на UI-тестовые классы; механизмы восстановления тестовых данных перед запуском прогона (часто повреждаемых поведением тестового стенда или человеческим фактором), позволяющие прогону продолжаться.
                                     </li>
                                     <li>
-                                        <strong>Сложная структура запуска.</strong> BeforeEach на уровне BaseTest и сущностей с принципом "дохлой лошади" для оптимизации прогонов.
+                                        <strong>Управление фазами запуска тестов.</strong> Управление фазами запуска тестов через аннотации Before/After позволило настроить механизмы fail-fast подхода и методы восстановления сущностей в тестовых данных в обвязке верхнего уровня. Это помогло быстрее получать обратную связь, экономить ресурсы и время.
                                     </li>
                                     <li>
-                                        <strong>Ежедневные прогоны.</strong> Критические и smoke тесты с анализом флакующих кейсов и постоянным мониторингом проблемных мест.
+                                        <strong>Параметризованные тесты.</strong> Оптимизировал тестовое покрытие через внедрение параметризованных тестов (аннотация ParameterizedTest). Вынес тестовые данные за скоуп теста во множестве сценариев. Для многих тестов реализовал единообразное управление тестовыми данными через аннотации EnumSource, MethodSource. Согласовал с коллегами из ФТ и отрефакторил существующие тестовые сценарии, подлежащие параметризации. Это повысило observability тестов без увеличения объема кода.
                                     </li>
                                     <li>
-                                        <strong>Командное взаимодействие.</strong> Обеспечение pre-condition'ов для UI-слоя, интеграционных тестов и обучение коллег.
+                                        <strong>AssertJ и тест-дизайн.</strong> В тест-дизайне точечно использую AssertJ SoftAssertions для объединения нескольких проверок внутри одного небольшого скоупа. Активно применяю fluent-стиль проверок (методы ignoringFields(), extracting().filteredOn().allMatch()/.anyMatch(), isBefore() / isAfter()) с добавлением конкретного описания ошибки через метод as().
+                                    </li>
+                                    <li>
+                                        <strong>Работа с БД.</strong> Внедрил набор методов для восстановления сущностей в системе, доступ к которым не предоставляется через API фасада.
+                                    </li>
+                                    <li>
+                                        <strong>Jenkins.</strong> Изменял параметры существующих Jenkinsfile для обновления адресов стенда, параметров выгрузки результатов в Jira и условной логики для параметризации сборки (выбор тестового стенда).
                                     </li>
                                 </ul>
                             </div>
+                            <p><strong>Инструменты:</strong> Java 17, Maven, JUnit 5, Selenium, OpenApiGenerator, REST Assured, AssertJ, Allure, TestOps, Jenkins, Git/Bitbucket, PostgreSQL, Log4j, Jira.</p>
                         </div>
 
                         <div class="company">
-                            <h3><i class="fas fa-calendar-alt"></i> 2021 - 2022 <i
+                            <h3><i class="fas fa-calendar-alt"></i> Декабрь 2021 - Ноябрь 2023 <i
                                     class="fas fa-building"></i>
-                                Gasworkers</h3>
-                            <h4><i class="fas fa-user"></i> Функциональный тестировщик</h4>
+                                GasWorkers</h3>
+                            <h4><i class="fas fa-user"></i> Fullstack QA</h4>
                             <div class="responsibilities">
                                 <ul>
                                     <li>
-                                        <strong>Junit.</strong> Реализовано динамическое создание пользователя с
-                                        помощью Junit Extension. Для каждой роли пользователя назначен свой экземпляр
-                                        браузера для последующей работы с контекстозависимой POM и отчетностью.
-                                        Реализованы soft assertions для сбора ряда
-                                        проверок и отчета о них в конце теста.
-                                    </li>
-                                    <li>
-                                        <strong>RestAssured.</strong> Повторение user stories на уровне API, дла
-                                        формирования предусловий. Реализован state transition подход на уровне API -
-                                        следуя
-                                        бизнес-логике описаны ключевые состояний системы с помощью цепочки запросов API.
-                                    </li>
-                                    <li>
-                                        <strong>Selenide.</strong> Реализована гибкая структура POM для
-                                        описания различных пользовательских ролей и различных состояний системы.
-                                        Создание контекста страниц/компонентов для каждой роли. Следуя бизнес-логике,
-                                        описан переход состояния UI-компонентов (набор контролов) для каждого заданного состояния
-                                        в контексте различных ролей.
-                                    </li>
-                                    <li>
-                                        <strong>Allure Reports.</strong> Интеграция отчетов для отображения результатов
-                                        тестов в Jenkins.
-                                    </li>
-                                    <li>
-                                        <strong>Jenkins.</strong> Настройка Jenkins для проекта. Удаленное выполнение
-                                        тестов в Jenkins.
+                                        <strong>Разработка автоматизированных тестов на Java.</strong> Внедрение процессов тестирования с нуля на всем проекте; участие в процессе тестирования с момента написания требований; внедрение автотестирования веба на Java Selenide; внедрение автотестирования API на Java RestAssured; ведение отчетности в Allure Reports; запуск автотестов в Jenkins CI; написание и поддержка тестовой документации (Confluence).
                                     </li>
                                 </ul>
                             </div>
+                            <p><strong>Инструменты:</strong> Java, Junit, Selenide, Selenium, RestAssured, Allure, Jenkins, Lombok, Docker, Git, Jira.</p>
+                        </div>
+
+                        <div class="company">
+                            <h3><i class="fas fa-calendar-alt"></i> Август 2021 - ноябрь 2021 <i
+                                    class="fas fa-building"></i>
+                                GasWorkers</h3>
+                            <h4><i class="fas fa-user"></i> Junior QA manual</h4>
+                            <div class="responsibilities">
+                                <ul>
+                                    <li>
+                                        <strong>Функциональное тестирование.</strong> Функциональное тестирование веб-приложения и API; регрессионное, смоук тестирование; актуализация документации; проверка на соответствие дизайну и вёрстке; участие в ежедневных/еженедельных митингах.
+                                    </li>
+                                </ul>
+                            </div>
+                            <p><strong>Инструменты:</strong> Postman, Swagger, Charles, DevTools, Gradle.</p>
                         </div>
 
                     </div>
@@ -223,16 +234,36 @@
                 <hr>
                 <article>
                     <ul class="skills-list">
-                        <li>Java 17</li>
-                        <li>JUnit 5</li>
+                        <li>Java</li>
                         <li>Selenium</li>
+                        <li>Selenide</li>
+                        <li>Selenoid</li>
                         <li>RestAssured</li>
-                        <li>WebClient 5</li>
-                        <li>Maven</li>
-                        <li>Allure</li>
+                        <li>Docker</li>
+                        <li>Git</li>
+                        <li>Bitbucket</li>
+                        <li>Junit</li>
+                        <li>TestNG</li>
                         <li>AssertJ</li>
-                        <li>OpenAPI Generator</li>
-                        <li>JUnit Pioneer</li>
+                        <li>Hamcrest</li>
+                        <li>SQL</li>
+                        <li>PostgreSQL</li>
+                        <li>Gradle</li>
+                        <li>Maven</li>
+                        <li>OpenApiGenerator</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Allure</li>
+                        <li>TestOps</li>
+                        <li>Jenkins</li>
+                        <li>Postman</li>
+                        <li>Swagger</li>
+                        <li>Charles</li>
+                        <li>DevTools</li>
+                        <li>Bootstrap</li>
+                        <li>Kafka</li>
+                        <li>Lombok</li>
+                        <li>Jira</li>
                     </ul>
                 </article>
             </section>
@@ -243,7 +274,8 @@
                 <article>
                     <ul class="languages-list">
                         <li>Русский - родной</li>
-                        <li>Английский - свободно</li>
+                        <li>Английский - C2 (в совершенстве)</li>
+                        <li>Испанский - A2 (элементарный)</li>
                     </ul>
                 </article>
             </section>
