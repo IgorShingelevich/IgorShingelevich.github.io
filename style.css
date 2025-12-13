@@ -36,6 +36,32 @@ a {
     position: relative;
 }
 
+.company-logo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 1;
+}
+
+.company-logo {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.company-name {
+    font-size: 1.5rem;
+    color: #1e3a5f;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    align-items: baseline;
+    gap: 0;
+}
+
+.company-name strong {
+    font-weight: 700;
+}
+
 .header-content {
     text-align: center;
     flex-grow: 1;
@@ -162,6 +188,20 @@ footer {
     .header {
         flex-direction: column;
         padding: 1.5em 1em;
+        gap: 1rem;
+    }
+
+    .company-logo-section {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .company-logo {
+        height: 40px;
+    }
+
+    .company-name {
+        font-size: 1.2rem;
     }
 
     .header-content h1 {
@@ -242,6 +282,14 @@ footer {
 
     .header {
         padding: 1em 0.5em;
+    }
+
+    .company-logo {
+        height: 35px;
+    }
+
+    .company-name {
+        font-size: 1rem;
     }
 
     .header-content h1 {
