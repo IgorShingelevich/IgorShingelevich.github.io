@@ -1,409 +1,437 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Igor Shingelevich - QA Automation Engineer. Over 3+ years of experience in IT industry with expertise in testing and quality assurance.">
-    <meta name="keywords" content="QA, Automation, Testing, Java, Selenium, REST API, Igor Shingelevich">
-    <meta name="author" content="Igor Shingelevich">
-    <meta name="robots" content="index, follow">
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://igorshingelevich.github.io/">
-    <meta property="og:title" content="Igor Shingelevich - QA Automation Engineer">
-    <meta property="og:description" content="Over 3+ years of experience in IT industry in the field of testing and quality assurance">
-    <meta property="og:image" content="./resources/img/ava1.jpg">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://igorshingelevich.github.io/">
-    <meta property="twitter:title" content="Igor Shingelevich - QA Automation Engineer">
-    <meta property="twitter:description" content="Over 3+ years of experience in IT industry in the field of testing and quality assurance">
-    <meta property="twitter:image" content="./resources/img/ava1.jpg">
+    <link href="resources/img/fav_01.ico" rel="icon" type="image/x-icon">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="./resources/img/fav_01.ico">
-    <link rel="apple-touch-icon" href="./resources/img/ava1.jpg">
-    
-    <!-- Preconnect to external domains for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://kit.fontawesome.com">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    
-    <!-- Title (will be updated by i18n) -->
-    <title>Igor Shingelevich - QA Automation Engineer</title>
-    
-    <!-- Critical CSS (inline for performance) -->
-    <style>
-        /* Critical styles for initial page load */
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: #fafafa;
-            overflow-x: hidden;
-        }
-        
-        /* Loading screen */
-        #app-loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #B0BEC5 0%, #CFD8DC 50%, #ECEFF1 100%);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        
-        #app-loader.hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-        
-        .loader-content {
-            text-align: center;
-            color: #2d2d2d;
-        }
-        
-        .loader-title {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            letter-spacing: 0.1em;
-        }
-        
-        .loader-subtitle {
-            font-size: 1.2rem;
-            font-weight: 300;
-            margin-bottom: 2rem;
-            font-style: italic;
-        }
-        
-        .loader-spinner {
-            width: 50px;
-            height: 50px;
-            border: 4px solid rgba(45, 45, 45, 0.1);
-            border-left: 4px solid #1e6674;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto;
-        }
-        
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Notification styles */
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            color: white;
-            font-weight: 500;
-            z-index: 10000;
-            animation: slideIn 0.3s ease;
-        }
-        
-        .notification-info {
-            background: #1e6674;
-        }
-        
-        .notification-error {
-            background: #dc3545;
-        }
-        
-        .notification-success {
-            background: #28a745;
-        }
-        
-        @keyframes slideIn {
-            from {
-                transform: translateX(100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-        
-        /* Error fallback styles */
-        .app-error {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #B0BEC5 0%, #CFD8DC 50%, #ECEFF1 100%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-        }
-        
-        .app-error-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            text-align: center;
-            max-width: 400px;
-            margin: 1rem;
-        }
-        
-        .retry-button {
-            background: #1e6674;
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 500;
-            cursor: pointer;
-            margin-top: 1rem;
-            transition: background 0.3s ease;
-        }
-        
-        .retry-button:hover {
-            background: #2d2d2d;
-        }
-        
-        .error-fallback {
-            padding: 2rem;
-            text-align: center;
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            border-radius: 8px;
-            margin: 1rem;
-        }
-    </style>
-    
-    <!-- Main CSS (will be loaded) -->
-    <link rel="stylesheet" href="./src/styles/main.css">
-    
-    <!-- Font Awesome Icons -->
-    <script src="https://kit.fontawesome.com/84affb6238.js" crossorigin="anonymous"></script>
-    
-    <!-- PDF Generation Libraries (loaded dynamically) -->
+    <title>Резюме Шингелевич QA</title>
+    <link href="style.css" rel="stylesheet">
+    <script crossorigin="anonymous" src="https://kit.fontawesome.com/84affb6238.js"></script>
+    <!-- PDF Generation Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Fallback sources -->
     <script>
-        // Preload PDF libraries for better performance
-        const loadPDFLibraries = () => {
-            const libraries = [
-                {
-                    url: 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
-                    fallback: 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js'
-                },
-                {
-                    url: 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
-                    fallback: 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
-                }
-            ];
-            
-            libraries.forEach(lib => {
-                const script = document.createElement('script');
-                script.src = lib.url;
-                script.async = true;
-                script.onerror = () => {
-                    console.warn(`Failed to load ${lib.url}, trying fallback...`);
-                    const fallbackScript = document.createElement('script');
-                    fallbackScript.src = lib.fallback;
-                    fallbackScript.async = true;
-                    document.head.appendChild(fallbackScript);
-                };
-                document.head.appendChild(script);
-            });
-        };
-        
-        // Load PDF libraries after initial page load
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', loadPDFLibraries);
-        } else {
-            loadPDFLibraries();
+        if (typeof jsPDF === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js';
+            document.head.appendChild(script);
+        }
+        if (typeof html2canvas === 'undefined') {
+            const script = document.createElement('script');
+            script.src = 'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';
+            document.head.appendChild(script);
         }
     </script>
+    <script src="js.js"></script>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="app-loader">
-        <div class="loader-content">
-            <h1 class="loader-title">Igor Shingelevich</h1>
-            <h2 class="loader-subtitle">QA Automation Engineer</h2>
-            <div class="loader-spinner"></div>
+<header>
+    <div class="header">
+        <div class="header-content">
+            <h1>Игорь Шингелевич</h1>
+            <h2>Инженер по автоматизации тестирования</h2>
+            <hr>
+        </div>
+        <nav class="language-switch">
+            <ul>
+                <li><a href="index.html">ENG</a></li>
+                <li><a href="index_ru.html">RU</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+
+<main>
+    <div class="container">
+        <div class="left-panel">
+            <div class="profile-img-wrapper">
+                <img alt="" src="resources/img/ava1.jpg">
+            </div>
+
+            <section>
+                <div class="about">
+                    <p>
+                        Более 3+ лет опыта работы в ИТ-индустрии в области тестирования и обеспечения качества,
+                        обширный опыт в области тестирования WEB UI и API, включая ручное и авто-тестирование. Стек:
+                        Java 17, JUnit 5, RestAssured/WebClient, Selenium, Allure, Maven.
+                    </p>
+                    <br>
+                    <p>
+                        Инструменты автоматизации тестирования Web UI
+                    </p>
+
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Java.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Selenium.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/JUnit5.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Allure_Report.svg">
+                    </a>
+                    <br>
+                    <p>
+                        Инструменты автоматизации тестирования REST API
+                    </p>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Rest-Assured.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/WebClient.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/OpenAPI.svg">
+                    </a>
+                    <br>
+                    <p>
+                        Инструменты функционального тестирования
+                    </p>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Maven.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/JUnit_Pioneer.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/AssertJ.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Browserstack.svg">
+                    </a>
+                    <a rel="noopener noreferrer" target="_blank">
+                        <img height="50" src="resources/img/Datagrip.png">
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
+
+        <div class="right-panel">
+            <section class="education">
+                <h4 class="section-title">Образование</h4>
+                <hr>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2021 <i class="fas fa-graduation-cap"></i> QA Guru</h3>
+                    </div>
+                    <p>Инженер по автоматизации тестирования</p>
+                </div>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2020 <i class="fas fa-graduation-cap"></i> Freecodecamp</h3>
+                    </div>
+                    <p>Адаптивный Web дизайн, HTML, CSS</p>
+                </div>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2020 <i class="fas fa-graduation-cap"></i> HTML Academy</h3>
+                    </div>
+                    <p>Основы Веб разработки, Web дизайн, HTML, CSS, JavaScript</p>
+                </div>
+                <div class="education-item">
+                    <div class="date">
+                        <h3><i class="fas fa-calendar-alt"></i> 2006 <i class="fas fa-graduation-cap"></i> Южный
+                            федеральный университет, Ростов-на-Дону</h3>
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="experience">
+                <h4 class="section-title">Опыт работы</h4>
+                <hr>
+                <article>
+
+                    <div class="description">
+
+                        <div class="company">
+                            <h3><i class="fas fa-calendar-alt"></i> Ноябрь 2023 - По настоящее время <i
+                                    class="fas fa-building"></i>
+                                ООО Перфоманс Лаб</h3>
+                            <h4><i class="fas fa-user"></i> Инженер по автоматизированному тестированию</h4>
+                            <p><strong>Проект:</strong> Сбер. Проект решает задачу коммивояжера для управления агентами и объектами инкассации. Тестирование на проекте организовано по методу черного ящика. Бэкенд состоит из нескольких компонентов. Я занимаюсь тестированием фасада системы - компонента, который обеспечивает взаимодействие с конечным пользователем.</p>
+                            <div class="responsibilities">
+                                <ul>
+                                    <li>
+                                        <strong>Разработка автоматизированных тестов на Java.</strong> Разработка автотестов UI на Java Selenium; разработка автотестов API на Java Rest Assured; ведение отчетности в Allure Reports; написание SQL запросов и работа с БД (PostgreSQL); работа со сборщиком проекта Maven.
+                                    </li>
+                                    <li>
+                                        <strong>Разработка и внедрение API-слоя для фреймворка.</strong> Создал API-слой для фреймворка, который раньше содержал только UI-тесты. API-слой реализован в отдельном модуле и включает генерацию DTO-моделей на основе Swagger с помощью OpenApi Generator. Для каждого эндпоинта написан класс RestController с шагами наполнения исходящих DTO и вызовом методов эндпоинта. Бизнес-шаги, требующие взаимодействия нескольких контроллеров, вынесены в отдельные классы.
+                                    </li>
+                                    <li>
+                                        <strong>Многомодульный проект с использованием Maven Dependency Management.</strong> Создал многомодульный проект с использованием Maven Dependency Management для последовательной сборки с единообразным управлением зависимостями для родительского модуля и модулей наследников.
+                                    </li>
+                                    <li>
+                                        <strong>Allure: аннотации и параметризация шагов.</strong> Методы сопровождаются описанием шагов для Allure: аннотация Step, Allure.step(), а также шаги Allure с лямбда-выражениями. Шаги Allure параметризованы. Внедрил практику использования файла categories.json для группировки ошибок. На основе маски из описания ошибки в проверках as() устанавливается соответствие ошибок нескольким категориям.
+                                    </li>
+                                    <li>
+                                        <strong>Fail-fast обвязка и механизмы восстановления.</strong> На основе методов REST-контроллеров и бизнес-шагов реализованы: прекондишены и вспомогательные методы для тестов на UI-слое фреймворка; fail-fast обвязка в абстрактных тестовых классах верхнего уровня. Принцип «дохлой лошади» позволил оперативно выявлять критические сбои, делающие дальнейший запуск тестов в классах-наследниках нецелесообразным, и получать быструю обратную связь. Обвязка распространяется как на API, так и на UI-тестовые классы; механизмы восстановления тестовых данных перед запуском прогона (часто повреждаемых поведением тестового стенда или человеческим фактором), позволяющие прогону продолжаться.
+                                    </li>
+                                    <li>
+                                        <strong>Управление фазами запуска тестов.</strong> Управление фазами запуска тестов через аннотации Before/After позволило настроить механизмы fail-fast подхода и методы восстановления сущностей в тестовых данных в обвязке верхнего уровня. Это помогло быстрее получать обратную связь, экономить ресурсы и время.
+                                    </li>
+                                    <li>
+                                        <strong>Параметризованные тесты.</strong> Оптимизировал тестовое покрытие через внедрение параметризованных тестов (аннотация ParameterizedTest). Вынес тестовые данные за скоуп теста во множестве сценариев. Для многих тестов реализовал единообразное управление тестовыми данными через аннотации EnumSource, MethodSource. Согласовал с коллегами из ФТ и отрефакторил существующие тестовые сценарии, подлежащие параметризации. Это повысило observability тестов без увеличения объема кода.
+                                    </li>
+                                    <li>
+                                        <strong>AssertJ и тест-дизайн.</strong> В тест-дизайне точечно использую AssertJ SoftAssertions для объединения нескольких проверок внутри одного небольшого скоупа. Активно применяю fluent-стиль проверок (методы ignoringFields(), extracting().filteredOn().allMatch()/.anyMatch(), isBefore() / isAfter()) с добавлением конкретного описания ошибки через метод as().
+                                    </li>
+                                    <li>
+                                        <strong>Работа с БД.</strong> Внедрил набор методов для восстановления сущностей в системе, доступ к которым не предоставляется через API фасада.
+                                    </li>
+                                    <li>
+                                        <strong>Jenkins.</strong> Изменял параметры существующих Jenkinsfile для обновления адресов стенда, параметров выгрузки результатов в Jira и условной логики для параметризации сборки (выбор тестового стенда).
+                                    </li>
+                                </ul>
+                            </div>
+                            <p><strong>Инструменты:</strong> Java 17, Maven, JUnit 5, Selenium, OpenApiGenerator, REST Assured, AssertJ, Allure, TestOps, Jenkins, Git/Bitbucket, PostgreSQL, Log4j, Jira.</p>
+                        </div>
+
+                        <div class="company">
+                            <h3><i class="fas fa-calendar-alt"></i> Декабрь 2021 - Ноябрь 2023 <i
+                                    class="fas fa-building"></i>
+                                GasWorkers</h3>
+                            <h4><i class="fas fa-user"></i> Fullstack QA</h4>
+                            <div class="responsibilities">
+                                <ul>
+                                    <li>
+                                        <strong>Разработка автоматизированных тестов на Java.</strong> Внедрение процессов тестирования с нуля на всем проекте; участие в процессе тестирования с момента написания требований; внедрение автотестирования веба на Java Selenide; внедрение автотестирования API на Java RestAssured; ведение отчетности в Allure Reports; запуск автотестов в Jenkins CI; написание и поддержка тестовой документации (Confluence).
+                                    </li>
+                                </ul>
+                            </div>
+                            <p><strong>Инструменты:</strong> Java, Junit, Selenide, Selenium, RestAssured, Allure, Jenkins, Lombok, Docker, Git, Jira.</p>
+                        </div>
+
+                        <div class="company">
+                            <h3><i class="fas fa-calendar-alt"></i> Август 2021 - ноябрь 2021 <i
+                                    class="fas fa-building"></i>
+                                GasWorkers</h3>
+                            <h4><i class="fas fa-user"></i> Junior QA manual</h4>
+                            <div class="responsibilities">
+                                <ul>
+                                    <li>
+                                        <strong>Функциональное тестирование.</strong> Функциональное тестирование веб-приложения и API; регрессионное, смоук тестирование; актуализация документации; проверка на соответствие дизайну и вёрстке; участие в ежедневных/еженедельных митингах.
+                                    </li>
+                                </ul>
+                            </div>
+                            <p><strong>Инструменты:</strong> Postman, Swagger, Charles, DevTools, Gradle.</p>
+                        </div>
+
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="skills">
+                <h4 class="section-title">Стек</h4>
+                <hr>
+                <article>
+                    <ul class="skills-list">
+                        <li>Java</li>
+                        <li>Selenium</li>
+                        <li>Selenide</li>
+                        <li>Selenoid</li>
+                        <li>RestAssured</li>
+                        <li>Docker</li>
+                        <li>Git</li>
+                        <li>Bitbucket</li>
+                        <li>Junit</li>
+                        <li>TestNG</li>
+                        <li>AssertJ</li>
+                        <li>Hamcrest</li>
+                        <li>SQL</li>
+                        <li>PostgreSQL</li>
+                        <li>Gradle</li>
+                        <li>Maven</li>
+                        <li>OpenApiGenerator</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Allure</li>
+                        <li>TestOps</li>
+                        <li>Jenkins</li>
+                        <li>Postman</li>
+                        <li>Swagger</li>
+                        <li>Charles</li>
+                        <li>DevTools</li>
+                        <li>Bootstrap</li>
+                        <li>Kafka</li>
+                        <li>Lombok</li>
+                        <li>Jira</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section class="languages">
+                <h4 class="section-title">Языки</h4>
+                <hr>
+                <article>
+                    <ul class="languages-list">
+                        <li>Русский - родной</li>
+                        <li>Английский - C2 (в совершенстве)</li>
+                        <li>Испанский - A2 (элементарный)</li>
+                    </ul>
+                </article>
+            </section>
         </div>
     </div>
 
-    <!-- Main Application Container -->
-    <div class="app-container" id="app-root">
-        <!-- Header Component -->
-        <header class="app-header">
-            <cv-header></cv-header>
-        </header>
+    <div class="full-width-section">
+        <section class="skills">
+            <h4 class="section-title">Hard Skills</h4>
+            <hr>
+            <article>
+                <ul class="skills-list">
+                    <li>
+                        <strong>Java 17:</strong>
+                        <ul>
+                            <li class="checkmark">ООП принципы: инкапсуляция, наследование, полиморфизм, абстракция</li>
+                            <li class="checkmark">Коллекции Framework: Map, List, Stream API</li>
+                            <li class="checkmark">Модификаторы доступа: public, private, protected, default</li>
+                            <li class="checkmark">Исключения: checked/unchecked, обработка</li>
+                            <li class="checkmark">Продвинутые возможности: Enums, switch expressions, method overriding/overloading</li>
+                        </ul>
+                    </li>
 
-        <!-- Sidebar Component -->
-        <aside class="app-sidebar">
-            <cv-profile></cv-profile>
-        </aside>
+                    <li>
+                        <strong>JUnit 5:</strong>
+                        <ul>
+                            <li class="checkmark">Аннотации: @Test, @BeforeEach, @AfterEach, @ParameterizedTest</li>
+                            <li class="checkmark">Параметризация: @EnumSource, @MethodSource</li>
+                            <li class="checkmark">Расширения: JUnit Pioneer для управления ретраями</li>
+                            <li class="checkmark">Структура тестов: BeforeEach на уровне BaseTest и сущностей</li>
+                            <li class="checkmark">Принцип "дохлой лошади": остановка тестирования при критических ошибках</li>
+                        </ul>
+                    </li>
 
-        <!-- Main Content -->
-        <main class="app-main">
-            <!-- Experience Section -->
-            <section class="section animate-on-scroll">
-                <cv-experience></cv-experience>
-            </section>
+                    <li>
+                        <strong>API Testing:</strong>
+                        <ul>
+                            <li class="checkmark">RestAssured: сериализация, Spec Builder, логирование, DTO валидация</li>
+                            <li class="checkmark">WebClient 5: миграция с RestAssured для интеграции с бэкендом</li>
+                            <li class="checkmark">OpenAPI Generator: автоматическая генерация REST клиент-классов</li>
+                            <li class="checkmark">Архитектура: разделение на REST клиенты и бизнес-классы</li>
+                            <li class="checkmark">Инжекция: dependency injection для полиморфизма</li>
+                        </ul>
+                    </li>
 
-            <!-- Education Section -->
-            <section class="section animate-on-scroll">
-                <cv-education></cv-education>
-            </section>
+                    <li>
+                        <strong>UI Testing:</strong>
+                        <ul>
+                            <li class="checkmark">Selenium: DOM структура, CSS/XPath локаторы</li>
+                            <li class="checkmark">Конфигурация: настройка браузера, таймауты, ожидания</li>
+                            <li class="checkmark">POM: Page Object Model для различных ролей пользователей</li>
+                            <li class="checkmark">Файловые операции: upload/download файлов</li>
+                        </ul>
+                    </li>
 
-            <!-- Skills Section -->
-            <section class="section animate-on-scroll">
-                <cv-skills></cv-skills>
-            </section>
-        </main>
+                    <li>
+                        <strong>Framework Libraries:</strong>
+                        <ul>
+                            <li class="checkmark">AssertJ: Fluent assertions, Soft Assertions, withFailMessages, Extracting, Filter</li>
+                            <li class="checkmark">Allure: экстенсивное использование аннотаций, параметризация шагов</li>
+                            <li class="checkmark">Maven: профили для разных настроек, управление зависимостями</li>
+                            <li class="checkmark">JUnit Pioneer: управление ретраями тестов</li>
+                        </ul>
+                    </li>
 
-        <!-- Footer Component -->
-        <footer class="app-footer">
-            <cv-footer></cv-footer>
-        </footer>
+                    <li>
+                        <strong>Infrastructure:</strong>
+                        <ul>
+                            <li class="checkmark">Версионный контроль: Git (clone, pull, checkout, merge, commit, fetch)</li>
+                            <li class="checkmark">CI/CD: Jenkins, автоматизация прогонов</li>
+                            <li class="checkmark">Контейнеризация: Docker (pull, start, stop, ps -a, rm, images)</li>
+                            <li class="checkmark">Отчетность: Allure Reports</li>
+                        </ul>
+                    </li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="skills">
+            <h4 class="section-title">Soft Skills</h4>
+            <hr>
+            <article>
+                <ul class="skills-list">
+                    <li>
+                        <strong>Командное взаимодействие:</strong>
+                        <ul>
+                            <li class="checkmark">Улучшение взаимодействия между ручными и автоматизированными тестировщиками</li>
+                            <li class="checkmark">Обучение коллег: ручники научились самостоятельно запускать прогоны и анализировать ошибки</li>
+                            <li class="checkmark">Code Review: регулярный рефакторинг и предложения улучшений</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <strong>Обратная связь:</strong>
+                        <ul>
+                            <li class="checkmark">Быстрая реакция на замечания для сокращения времени разбора прогонов</li>
+                            <li class="checkmark">Аналитика: постоянный мониторинг флакующих тестов и проблемных мест</li>
+                            <li class="checkmark">Ежедневные прогоны: критические и smoke тесты с анализом результатов</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <strong>Архитектурное мышление:</strong>
+                        <ul>
+                            <li class="checkmark">Разработка сложной структуры тестового фреймворка</li>
+                            <li class="checkmark">Принцип разделения ответственности между слоями</li>
+                            <li class="checkmark">Оптимизация производительности тестовых прогонов</li>
+                        </ul>
+                    </li>
+                </ul>
+            </article>
+        </section>
     </div>
-
-    <!-- I18n Manager (loaded first) -->
-    <script src="./src/utils/i18n.js"></script>
-    
-    <!-- Load core utilities -->
-    <script src="./src/utils/animation-manager.js"></script>
-    <script src="./src/utils/pdf-generator.js"></script>
-    
-    <!-- Load components -->
-    <script src="./src/components/header/header.js"></script>
-    <script src="./src/components/profile/profile.js"></script>
-    <script src="./src/components/experience/experience.js"></script>
-    <script src="./src/components/education/education.js"></script>
-    <script src="./src/components/skills/skills.js"></script>
-    <script src="./src/components/footer/footer.js"></script>
-    
-    <!-- Main application (non-module version) -->
-    <script src="./src/app.js"></script>
-    
-    <!-- Initialize application -->
-    <script>
-        // Global error handlers
-        window.addEventListener('error', (event) => {
-            console.error('JavaScript Error:', event.error);
-        });
-        
-        window.addEventListener('unhandledrejection', (event) => {
-            console.error('Unhandled Promise Rejection:', event.reason);
-        });
-        
-        // Service Worker registration (optional)
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./sw.js').catch(err => {
-                console.log('Service Worker registration failed:', err);
-            });
-        }
-        
-        // Performance monitoring
-        if ('performance' in window) {
-            window.addEventListener('load', () => {
-                setTimeout(() => {
-                    const perfData = performance.timing;
-                    const loadTime = perfData.loadEventEnd - perfData.navigationStart;
-                    console.log(`Page loaded in ${loadTime}ms`);
-                }, 0);
-            });
-        }
-        
-        // Initialize the application when DOM is ready
-        document.addEventListener('DOMContentLoaded', () => {
-            // The CVApp class should be available from app.js
-            if (typeof CVApp !== 'undefined') {
-                window.cvApp = new CVApp();
-                window.cvApp.init().catch(error => {
-                    console.error('Failed to initialize CV application:', error);
-                });
-            } else {
-                console.error('CVApp class not found - falling back to basic functionality');
-                // Hide loading screen
-                const loader = document.getElementById('app-loader');
-                if (loader) {
-                    loader.style.display = 'none';
-                }
-            }
-        });
-    </script>
-
-    <!-- Structured Data for SEO -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Igor Shingelevich",
-        "jobTitle": "QA Automation Engineer",
-        "description": "Over 3+ years of experience in the IT industry in the field of testing and quality assurance",
-        "url": "https://igorshingelevich.github.io/",
-        "image": "./resources/img/ava1.jpg",
-        "email": "shingelevich@gmail.com",
-        "telephone": "+7 985 546 92 39",
-        "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Moscow",
-            "addressCountry": "Russia"
-        },
-        "sameAs": [
-            "https://github.com/IgorShingelevich",
-            "https://t.me/IgorShingelevich"
-        ],
-        "knowsAbout": [
-            "Java",
-            "Selenium",
-            "JUnit",
-            "REST API Testing",
-            "Test Automation",
-            "Quality Assurance"
-        ],
-        "alumniOf": [
-            {
-                "@type": "EducationalOrganization",
-                "name": "QA Guru"
-            },
-            {
-                "@type": "EducationalOrganization", 
-                "name": "South Federal University"
-            }
-        ],
-        "worksFor": [
-            {
-                "@type": "Organization",
-                "name": "Performance Lab"
-            }
-        ]
-    }
-    </script>
-
-    <!-- Accessibility enhancements -->
-    <div class="sr-only" id="skip-links">
-        <a href="#main-content">Skip to main content</a>
-        <a href="#footer-content">Skip to footer</a>
-    </div>
-
-    <!-- No-script fallback -->
-    <noscript>
-        <div style="padding: 2rem; text-align: center; background: #fff3cd; border: 1px solid #ffeaa7; margin: 1rem; border-radius: 8px;">
-            <h2>JavaScript Required</h2>
-            <p>This CV website requires JavaScript to function properly. Please enable JavaScript in your browser.</p>
-            <p>Alternatively, you can view the <a href="./index.html">basic HTML version</a>.</p>
+</main>
+<footer>
+    <div class="footer-row">
+        <div class="downloads">
+            <h4><i class="fas fa-file-download"></i> Загрузки</h4>
+            <button onclick="generatePDF()" class="pdf-download-btn">
+                <i class="fas fa-file-pdf"></i> Тест PDF
+            </button>
+            <br>
+            <button onclick="generateFullPDF()" class="pdf-download-btn" style="margin-top: 10px;">
+                <i class="fas fa-file-pdf"></i> Полный PDF
+            </button>
+            <br>
         </div>
-    </noscript>
+    </div>
+    <div class="footer-row">
+        <div class="social-links">
+            <h4>Социальные сети</h4>
+            <a href="https://t.me/IgorShingelevich" target="_blank">
+                <i class="fab fa-telegram"></i> мой Telegram
+            </a>
+            <br>
+            <a href="https://github.com/IgorShingelevich" target="_blank">
+                <i class="fab fa-github"></i> мой GitHub
+            </a>
+            <br>
+            <a href="https://hh.ru/resume/d0bca4a4ff0b5e27fd0039ed1f6e5837437353 "
+               target="_blank">
+                <i class="fas fa-briefcase">
+
+                </i> мое резюме на hh.ru
+            </a>
+
+        </div>
+    </div>
+    <div class="footer-row">
+        <div class="contacts">
+            <h4>Контактные данные</h4>
+            <p><i class="fas fa-city"></i> Москва<i class="fas fa-phone"></i> +7 985 546 92 39</p>
+            <p><i class="fas fa-envelope"></i> shingelevich@gmail.com</p>
+        </div>
+    </div>
+</footer>
+
 </body>
 </html>
