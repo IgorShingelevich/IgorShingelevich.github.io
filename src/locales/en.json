@@ -20,94 +20,132 @@
       "degree": "QA Automation Engineer"
     },
     {
-      "year": "2006 - 2013",
-      "institution": "South Federal University",
+      "year": "2020",
+      "institution": "Freecodecamp",
+      "degree": "Responsive Web Design, HTML, CSS"
+    },
+    {
+      "year": "2020",
+      "institution": "HTML Academy",
+      "degree": "Web Development Fundamentals, Web Design, HTML, CSS, JavaScript"
+    },
+    {
+      "year": "2006",
+      "institution": "South Federal University, Rostov-on-Don",
       "degree": ""
     }
   ],
   "experienceContent": [
     {
-      "period": "November 2022 - now",
-      "company": "Performance Lab",
-      "position": "QA Automation Engineer (Sberbank Project)",
+      "period": "November 2023 - Present",
+      "company": "Performance Lab LLC",
+      "position": "QA Automation Engineer",
+      "project": "Project: Sberbank. The project solves the traveling salesman problem for managing agents and cash collection objects. Testing on the project is organized using the black box method. The backend consists of several components. I am engaged in testing the system facade - a component that provides interaction with the end user.",
       "responsibilities": [
         {
-          "title": "Cross-framework development.",
-          "description": "Creation and maintenance of test framework on Java 17 for black box testing automation."
+          "title": "Development of automated tests in Java",
+          "description": "Development of UI autotests in Java Selenium; development of API autotests in Java Rest Assured; reporting in Allure Reports; writing SQL queries and working with DB (PostgreSQL); working with Maven project builder."
         },
         {
-          "title": "API layer of system facade.",
-          "description": "Full responsibility for cataloging, populating and updating API layer of test framework."
+          "title": "Development and implementation of API layer for framework",
+          "description": "Created an API layer for the framework, which previously contained only UI tests. The API layer is implemented in a separate module and includes generation of DTO models based on Swagger using OpenApi Generator. For each endpoint, a RestController class is written with steps for populating outgoing DTOs and calling endpoint methods. Business steps requiring interaction of several controllers are moved to separate classes."
         },
         {
-          "title": "REST API client classes.",
-          "description": "Creation based on OpenAPI generator collection of client classes for each endpoint using Maven profiles."
+          "title": "Multi-module project using Maven Dependency Management",
+          "description": "Created a multi-module project using Maven Dependency Management for sequential build with uniform dependency management for the parent module and child modules."
         },
         {
-          "title": "Framework architecture.",
-          "description": "Implementation of business classes using polymorphism and dependency injection for separation of concerns."
+          "title": "Allure: annotations and step parameterization",
+          "description": "Methods are accompanied by step descriptions for Allure: Step annotation, Allure.step(), as well as Allure steps with lambda expressions. Allure steps are parameterized. Introduced the practice of using categories.json file for error grouping. Based on the mask from the error description in as() checks, the correspondence of errors to several categories is established."
         },
         {
-          "title": "Parameterized tests.",
-          "description": "Development using @EnumSource and @MethodSource for increased project observability."
+          "title": "Fail-fast wrapper and recovery mechanisms",
+          "description": "Based on REST controller methods and business steps, the following were implemented: preconditions and helper methods for tests on the UI layer of the framework; fail-fast wrapper in abstract test classes at the top level. The \"dead horse\" principle made it possible to quickly identify critical failures that make further test runs in child classes impractical, and get quick feedback. The wrapper applies to both API and UI test classes; mechanisms for restoring test data before running the test suite (often damaged by test environment behavior or human factor), allowing the test suite to continue."
         },
         {
-          "title": "Complex test structure.",
-          "description": "BeforeEach at BaseTest and entity levels with \"dead horse\" principle for run optimization."
+          "title": "Test execution phase management",
+          "description": "Managing test execution phases through Before/After annotations made it possible to configure fail-fast approach mechanisms and methods for restoring entities in test data in the top-level wrapper. This helped to get feedback faster, save resources and time."
         },
         {
-          "title": "Daily runs.",
-          "description": "Critical and smoke tests with analysis of flaky cases and constant monitoring of problematic areas."
+          "title": "Parameterized tests",
+          "description": "Optimized test coverage through the introduction of parameterized tests (ParameterizedTest annotation). Moved test data outside the test scope in many scenarios. For many tests, implemented uniform test data management through EnumSource, MethodSource annotations. Coordinated with colleagues from manual testing and refactored existing test scenarios subject to parameterization. This increased test observability without increasing code volume."
         },
         {
-          "title": "Team collaboration.",
-          "description": "Providing pre-conditions for UI layer, integration tests and training colleagues."
+          "title": "AssertJ and test design",
+          "description": "In test design, I use AssertJ SoftAssertions pointwise to combine several checks within one small scope. I actively use fluent-style checks (methods ignoringFields(), extracting().filteredOn().allMatch()/.anyMatch(), isBefore() / isAfter()) with the addition of a specific error description through the as() method."
+        },
+        {
+          "title": "Database work",
+          "description": "Introduced a set of methods for restoring entities in the system, access to which is not provided through the API facade."
+        },
+        {
+          "title": "Jenkins",
+          "description": "Changed parameters of existing Jenkinsfile to update environment addresses, parameters for uploading results to Jira, and conditional logic for build parameterization (test environment selection)."
         }
-      ]
+      ],
+      "tools": "Tools: Java 17, Maven, JUnit 5, Selenium, OpenApiGenerator, REST Assured, AssertJ, Allure, TestOps, Jenkins, Git/Bitbucket, PostgreSQL, Log4j, Jira."
     },
     {
-      "period": "2021 - 2022",
-      "company": "Gasworkers",
-      "position": "Functional Tester",
+      "period": "December 2021 - November 2023",
+      "company": "GasWorkers",
+      "position": "Fullstack QA",
       "responsibilities": [
         {
-          "title": "Junit.",
-          "description": "Implemented dynamic user creation with Junit Extension. Assign the business roles to the browser instances during the test execution. Implemented soft assertions to collect all the assertions and report them at the end of the test."
-        },
-        {
-          "title": "RestAssured.",
-          "description": "Covered behavior of the system with on API level following the user stories. Implemented state transition approach, with the business logic in mind, to describe possible states of the system with the chain of API requests."
-        },
-        {
-          "title": "Selenide.",
-          "description": "Implemented diverse POM structure to describe different user roles. Created context of pages/components to the given role. Following the business logic, described the state transition of the UI components for each given state within the context of different roles."
-        },
-        {
-          "title": "Allure Reports.",
-          "description": "Integrated Allure reports for clear and insightful test reporting."
-        },
-        {
-          "title": "Jenkins.",
-          "description": "Setting up Jenkins for a project. Running tests in Jenkins."
+          "title": "Development of automated tests in Java",
+          "description": "Introduction of testing processes from scratch across the entire project; participation in the testing process from the moment of writing requirements; introduction of web autotesting in Java Selenide; introduction of API autotesting in Java RestAssured; reporting in Allure Reports; running autotests in Jenkins CI; writing and maintaining test documentation (Confluence)."
         }
-      ]
+      ],
+      "tools": "Tools: Java, Junit, Selenide, Selenium, RestAssured, Allure, Jenkins, Lombok, Docker, Git, Jira."
+    },
+    {
+      "period": "August 2021 - November 2021",
+      "company": "GasWorkers",
+      "position": "Junior QA manual",
+      "responsibilities": [
+        {
+          "title": "Functional testing",
+          "description": "Functional testing of web application and API; regression, smoke testing; documentation updates; checking compliance with design and layout; participation in daily/weekly meetings."
+        }
+      ],
+      "tools": "Tools: Postman, Swagger, Charles, DevTools, Gradle."
     }
   ],
   "stackList": [
-    "Java 17",
-    "JUnit 5", 
+    "Java",
     "Selenium",
+    "Selenide",
+    "Selenoid",
     "RestAssured",
-    "WebClient 5",
-    "Maven",
-    "Allure",
+    "Docker",
+    "Git",
+    "Bitbucket",
+    "Junit",
+    "TestNG",
     "AssertJ",
-    "OpenAPI Generator",
-    "JUnit Pioneer"
+    "Hamcrest",
+    "SQL",
+    "PostgreSQL",
+    "Gradle",
+    "Maven",
+    "OpenApiGenerator",
+    "HTML",
+    "CSS",
+    "Allure",
+    "TestOps",
+    "Jenkins",
+    "Postman",
+    "Swagger",
+    "Charles",
+    "DevTools",
+    "Bootstrap",
+    "Kafka",
+    "Lombok",
+    "Jira"
   ],
   "languagesList": [
     "Russian - native",
-    "English - fluent"
+    "English - C2 (proficient)",
+    "Spanish - A2 (elementary)"
   ],
   "hardSkillsContent": [
     {

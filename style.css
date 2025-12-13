@@ -171,10 +171,38 @@ footer {
 }
 
 /* Responsive styles */
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
+    .right-panel {
+        padding: 2rem 3rem;
+    }
+}
 
+@media (max-width: 768px) {
     body {
-        font-size: 200%; /* Increased font size for mobile */
+        font-size: 14px;
+    }
+
+    .header {
+        flex-direction: column;
+        padding: 1.5em 1em;
+    }
+
+    .header-content h1 {
+        font-size: 1.5rem;
+        letter-spacing: 0.3rem;
+        line-height: 1.2;
+        margin-bottom: 0.5rem;
+    }
+
+    .header-content h2 {
+        font-size: 1rem;
+        line-height: 1.3;
+    }
+
+    .language-switch {
+        position: static;
+        margin-top: 1em;
+        margin-bottom: 0;
     }
 
     .profile-img-wrapper {
@@ -183,21 +211,11 @@ footer {
     }
 
     .profile-img-wrapper img {
-        width: 40%;  /* Adjusted the width to 50% for mobile */
+        width: 50%;
+        max-width: 200px;
         height: auto;
         object-fit: cover;
         border-radius: 20%;
-    }
-
-    .header-content h1 {
-        font-size: 200%;  /* Adjust the font size for mobile */
-        line-height: 4rem;  /* Adjust the line height for mobile */
-        margin-bottom: 0.5rem;  /* Add some margin below the text to create spacing */
-    }
-
-    .header-content h2 {
-        font-size: 150%;   /* Adjust the font size for the 'QA Engineer' text for mobile */
-        line-height: 1.2rem;  /* Adjust the line height for mobile */
     }
 
     .container {
@@ -205,33 +223,97 @@ footer {
     }
 
     .left-panel, .right-panel {
-        padding: 1rem;
+        padding: 1.5rem;
     }
 
     .right-panel {
-        padding: 1rem 2rem;
+        padding: 1.5rem;
+    }
+
+    .full-width-section {
+        padding: 1.5rem;
+    }
+
+    .skills-list {
+        column-count: 1;
+    }
+
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 1em;
+    }
+
+    .footer-row {
+        margin: 0.5em 0;
+        padding: 0.5em;
+        width: 100%;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .company h3 {
+        font-size: 1.2rem;
+    }
+
+    .company h4 {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+
+    .header {
+        padding: 1em 0.5em;
+    }
+
+    .header-content h1 {
+        font-size: 1.25rem;
+        letter-spacing: 0.2rem;
+    }
+
+    .header-content h2 {
+        font-size: 0.9rem;
+    }
+
+    .left-panel, .right-panel {
+        padding: 1rem;
     }
 
     .full-width-section {
         padding: 1rem;
     }
 
-    .skills-list {
-        column-count: 1;  /* Change column count to 1 for screens smaller than 768px */
+    .profile-img-wrapper img {
+        width: 60%;
+        max-width: 150px;
     }
 
-
-    footer {
-        flex-direction: column;
-        align-items: center;  /* Center align items along the cross axis */
-        text-align: center;   /* Center text within each .footer-row */
-        padding: 0;           /* Set padding to 0 */
+    .section-title {
+        font-size: 1.25rem;
     }
 
-    .footer-row {
-        margin: 0;  /* Set margin to 0 */
-        padding: 0;  /* Set padding to 0 */
-        width: 100%;  /* Ensure each .footer-row takes up the full width */
+    .company h3 {
+        font-size: 1.1rem;
+    }
+
+    .company h4 {
+        font-size: 0.95rem;
+    }
+
+    .responsibilities ul {
+        padding-left: 1.5rem;
+    }
+
+    .responsibilities li {
+        margin-bottom: 0.75rem;
+        font-size: 0.9rem;
     }
 }
 
