@@ -234,18 +234,10 @@
   ],
   "footer": {
     "downloads": "Загрузки",
-    "testPdf": "Тестовый PDF",
-    "fullPdf": "Полный PDF",
     "socialLinks": "Социальные сети",
     "contactDetails": "Контактные данные",
     "city": "Москва",
     "phone": "+7 985 546 92 39",
     "email": "shingelevich@gmail.com"
-  },
-  "pdf": {
-    "generating": "Генерация PDF...",
-    "success": "PDF успешно создан!",
-    "error": "Ошибка при создании PDF",
-    "librariesNotLoaded": "Библиотеки PDF не загружены. Обновите страницу."
   }
 }

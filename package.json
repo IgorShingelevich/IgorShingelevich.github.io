@@ -16,11 +16,9 @@
     "test:css:responsive": "npx playwright test tests/css-responsive.spec.js",
     "test:css:performance": "npx playwright test tests/css-performance.spec.js",
     "test:css:cross-browser": "npx playwright test tests/css-cross-browser.spec.js",
-    "test:css:pdf": "npx playwright test tests/css-pdf-compatibility.spec.js",
     "test:css:final": "npx playwright test tests/css-final-validation.spec.js",
     "test:css:report": "npx playwright show-report",
     "test:css:update-snapshots": "npx playwright test --update-snapshots",
-    "test:pdf": "npx playwright test test-pdf-automation.js",
     "test:legacy": "node css_test.js"
   },
   "dependencies": {
